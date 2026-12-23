@@ -7,9 +7,21 @@
 const crypto = require('crypto');
 const LocalStore = require('./queue-store.js');
 
+function normalizeSupabaseBaseUrl(rawUrl) {
+  const s = String(rawUrl || '').trim().replace(/^["']|["']$/g, '');
+  if (!s) return '';
+  const dashMatch = s.match(/supabase\.com\/dashboard\/project\/([a-z0-9]+)/i);
+  if (dashMatch) return `https://${dashMatch[1]}.supabase.co`;
+  try {
+    return new URL(s).origin;
+  } catch {
+    return s.replace(/\/+$/, '').replace(/\/(rest|storage|auth)\/v1$/i, '');
+  }
+}
+
 function isSupabaseConfigured(env = process.env) {
   return Boolean(
-    (env.SUPABASE_URL || '').trim() &&
+    normalizeSupabaseBaseUrl(env.SUPABASE_URL) &&
     (env.SUPABASE_SERVICE_ROLE_KEY || '').trim()
   );
 }
@@ -112,7 +124,7 @@ async function loadQueueState(env = process.env) {
     return { mode: 'local', ...LocalStore.loadState() };
   }
 
-  const base = env.SUPABASE_URL.replace(/\/+$/, '');
+  const base = normalizeSupabaseBaseUrl(env.SUPABASE_URL);
   const key = env.SUPABASE_SERVICE_ROLE_KEY.trim();
 
   const [itemsResp, metaResp] = await Promise.all([
@@ -154,7 +166,7 @@ async function replacePendingWithFreshItems(fetchedList, slots, { markAutoDate =
     return { addedCount: res.addedCount, state: LocalStore.loadState() };
   }
 
-  const base = env.SUPABASE_URL.replace(/\/+$/, '');
+  const base = normalizeSupabaseBaseUrl(env.SUPABASE_URL);
   const key = env.SUPABASE_SERVICE_ROLE_KEY.trim();
   const nowIso = new Date().toISOString();
 
@@ -222,7 +234,7 @@ async function patchItem(id, patch, env = process.env) {
   if (!isSupabaseConfigured(env)) {
     return LocalStore.updateQueueItem(id, patch);
   }
-  const base = env.SUPABASE_URL.replace(/\/+$/, '');
+  const base = normalizeSupabaseBaseUrl(env.SUPABASE_URL);
   const key = env.SUPABASE_SERVICE_ROLE_KEY.trim();
   const rowPatch = itemToRow(patch);
 
@@ -244,7 +256,7 @@ async function removeItem(id, env = process.env) {
   if (!isSupabaseConfigured(env)) {
     return LocalStore.deleteQueueItem(id);
   }
-  const base = env.SUPABASE_URL.replace(/\/+$/, '');
+  const base = normalizeSupabaseBaseUrl(env.SUPABASE_URL);
   const key = env.SUPABASE_SERVICE_ROLE_KEY.trim();
   await fetch(`${base}/rest/v1/news_queue?id=eq.${encodeURIComponent(id)}`, {
     method: 'DELETE',
@@ -262,7 +274,7 @@ async function storeRenderedPng(itemId, pngDataUrl, env = process.env) {
     return LocalStore.saveRenderedPostPng(itemId, pngDataUrl);
   }
 
-  const base = env.SUPABASE_URL.replace(/\/+$/, '');
+  const base = normalizeSupabaseBaseUrl(env.SUPABASE_URL);
   const key = env.SUPABASE_SERVICE_ROLE_KEY.trim();
   const fileName = `post-${itemId}.png`;
 

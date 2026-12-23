@@ -3,471 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buku Modul Penggunaan – Narasi Pemuda Bogor Newsroom Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Panduan Praktis – Narasi Bogor Studio</title>
 <style>
   :root {
-    --bg: #f8fafc;
+    --bg: #f3f6fb;
     --surface: #ffffff;
-    --line: #e2e8f0;
+    --line: #dbe3ef;
     --txt: #0f172a;
     --soft: #334155;
     --mut: #64748b;
     --navy: #001F3E;
     --blue: #0a66c2;
-    --sky-bg: #e0f2fe;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--txt);
-    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-    line-height: 1.65;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
   }
   .topbar {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
-    padding: 12px 28px;
+    padding: 12px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    flex-wrap: wrap;
   }
   .topbar-brand {
     display: flex;
     align-items: center;
-    gap: 12px;
-  }
-  .badge-book {
-    background: var(--navy);
-    color: #fff;
-    font-weight: 800;
-    font-size: 11px;
-    padding: 5px 10px;
-    border-radius: 7px;
-    letter-spacing: 0.6px;
-  }
-  .topbar-title {
+    gap: 10px;
     font-weight: 800;
     font-size: 15px;
   }
-  .topbar-actions {
-    display: flex;
-    gap: 8px;
+  .badge {
+    background: var(--navy);
+    color: #38bdf8;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
   }
+  .actions { display: flex; gap: 8px; }
   .btn {
     border: 1px solid var(--line);
     background: #fff;
     color: var(--soft);
     padding: 8px 14px;
     border-radius: 9px;
-    font: inherit;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 700;
     text-decoration: none;
-    cursor: pointer;
   }
-  .btn:hover { border-color: var(--blue); color: var(--blue); }
   .btn-primary {
     background: var(--blue);
     color: #fff;
     border-color: var(--blue);
   }
-  .btn-primary:hover { background: #084e96; color: #fff; }
-
-  .wrap {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 32px 24px 72px;
-    display: grid;
-    grid-template-columns: 250px 1fr;
-    gap: 32px;
+  .container {
+    max-width: 860px;
+    margin: 26px auto 60px;
+    padding: 0 18px;
   }
-  .toc {
-    position: sticky;
-    top: 78px;
-    align-self: start;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px;
-  }
-  .toc h3 {
-    margin: 0 0 10px;
-    font-size: 11.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: var(--mut);
-  }
-  .toc a {
-    display: block;
-    padding: 7px 9px;
-    border-radius: 7px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--soft);
-    text-decoration: none;
-  }
-  .toc a:hover {
-    background: #f1f5f9;
-    color: var(--blue);
-  }
-
-  .book {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 42px 46px;
-    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
-  }
-  .cover-banner {
-    background: linear-gradient(135deg, #001F3E 0%, #0a4d8c 100%);
+  .hero {
+    background: linear-gradient(135deg, #00152B 0%, #001F3E 65%, #083B70 100%);
     color: #fff;
-    border-radius: 14px;
-    padding: 32px 34px;
-    margin-bottom: 36px;
+    border-radius: 16px;
+    padding: 26px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
   }
-  .cover-banner .eyebrow {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #7dd3fc;
-  }
-  .cover-banner h1 {
-    margin: 8px 0 10px;
-    font-size: 26px;
-    line-height: 1.25;
-  }
-  .cover-banner p {
-    margin: 0;
-    font-size: 14px;
-    color: #dbeafe;
-    max-width: 640px;
-  }
-
-  section.chapter {
-    padding-top: 26px;
-    margin-top: 28px;
-    border-top: 1px solid var(--line);
-  }
-  section.chapter:first-of-type {
-    border-top: 0;
-    padding-top: 0;
-    margin-top: 0;
-  }
-  .ch-num {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--blue);
-    background: var(--sky-bg);
-    padding: 3px 10px;
-    border-radius: 99px;
-    margin-bottom: 8px;
-  }
-  h2 {
-    margin: 0 0 12px;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--txt);
-  }
-  h3 {
-    margin: 20px 0 8px;
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--txt);
-  }
-  p, li {
-    font-size: 14px;
-    color: var(--soft);
-  }
-  ul, ol {
-    padding-left: 20px;
-  }
-  li { margin-bottom: 7px; }
-  code {
-    background: #f1f5f9;
+  .hero h1 { margin: 0 0 6px; font-size: 24px; }
+  .hero h1 span { color: #38bdf8; }
+  .hero p { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .wordmark { font-weight: 800; font-size: 28px; line-height: 0.95; text-align: right; }
+  .card {
+    background: var(--surface);
     border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: var(--navy);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+  .step {
+    display: flex;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #0284c7;
+    color: #fff;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  code {
+    background: #e0f2fe;
+    color: #0369a1;
     padding: 2px 6px;
     border-radius: 5px;
-    font-size: 12.5px;
-    color: #0f172a;
+    font-weight: 700;
   }
-  .compare-grid {
+  .grid-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin: 14px 0;
+    gap: 12px;
   }
-  .box-bad, .box-good {
-    padding: 15px 16px;
-    border-radius: 11px;
-    font-size: 13px;
-  }
-  .box-bad {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #7f1d1d;
-  }
-  .box-good {
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    color: #14532d;
-  }
-  .callout {
-    background: #f0f9ff;
-    border-left: 4px solid var(--blue);
-    padding: 14px 16px;
-    border-radius: 0 10px 10px 0;
-    margin: 14px 0;
-    font-size: 13.5px;
-    color: #0c4a6e;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 14px 0;
-    font-size: 13.5px;
-  }
-  th, td {
-    border: 1px solid var(--line);
-    padding: 10px 12px;
-    text-align: left;
-  }
-  th {
-    background: #f8fafc;
-    font-weight: 800;
-    color: var(--txt);
-  }
-
-  @media (max-width: 860px) {
-    .wrap { grid-template-columns: 1fr; }
-    .toc { position: static; }
-    .book { padding: 24px 20px; }
-    .compare-grid { grid-template-columns: 1fr; }
-  }
-  @media print {
-    .topbar, .toc { display: none !important; }
-    body { background: #fff; }
-    .wrap { display: block; padding: 0; max-width: none; }
-    .book { border: 0; box-shadow: none; padding: 0; }
+  .dont { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 14px; font-size: 13.5px; }
+  .do { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 14px; font-size: 13.5px; }
+  @media (max-width: 680px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero { flex-direction: column; align-items: flex-start; gap: 14px; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-brand">
-    <span class="badge-book">BUKU MODUL</span>
-    <span class="topbar-title">Panduan Penggunaan Narasi Pemuda Bogor Studio</span>
+    <span class="badge">PANDUAN CEPAT</span>
+    <span>Cara Pakai Narasi Bogor Studio</span>
   </div>
-  <div class="topbar-actions">
+  <div class="actions">
     <a class="btn" href="/">← Kembali ke Studio</a>
-    <a class="btn btn-primary" href="/Buku-Panduan-Narasi-Bogor-Studio.pdf" download="Buku-Panduan-Narasi-Bogor-Studio.pdf">⬇ Unduh Buku Panduan (PDF)</a>
+    <a class="btn btn-primary" href="/Buku-Panduan-Narasi-Bogor-Studio.pdf" download="Buku-Panduan-Narasi-Bogor-Studio.pdf">⬇ Unduh PDF (2 Halaman)</a>
   </div>
 </header>
 
-<div class="wrap">
-  <nav class="toc">
-    <h3>Daftar Isi Modul</h3>
-    <a href="#bab1">Bab 1. Pengenalan &amp; Gaya Gen-Z</a>
-    <a href="#bab2">Bab 2. Menjalankan Aplikasi</a>
-    <a href="#bab3">Bab 3. Penggunaan Studio Manual</a>
-    <a href="#bab4">Bab 4. Otomasi 07:00 &amp; Verifikasi</a>
-    <a href="#bab5">Bab 5. Pengaturan Model AI</a>
-    <a href="#bab6">Bab 6. Koneksi Facebook Resmi</a>
-    <a href="#bab7">Bab 7. Keamanan &amp; Troubleshooting</a>
-    <a href="#bab8">Bab 8. Deploy Gratis Netlify &amp; Supabase</a>
-  </nav>
-
-  <article class="book">
-    <div class="cover-banner">
-      <div class="eyebrow">MODUL PANDUAN REDAKSI &amp; ADMIN</div>
-      <h1>Buku Modul Penggunaan Website Narasi Pemuda Bogor</h1>
-      <p>Panduan operasional lengkap pembuatan frame berita visual biru khas Narasi Pemuda Bogor, penulisan headline hangat bergaya Gen-Z skala Nasional, pencarian foto otomatis, hingga verifikasi dan penjadwalan postingan ke Facebook.</p>
+<div class="container">
+  <div class="hero">
+    <div>
+      <h1>Panduan Praktis <span>Narasi Bogor Studio</span></h1>
+      <p>Simpel, taktis, langsung bisa dipakai siapa saja lewat HP atau Laptop.</p>
     </div>
+    <div class="wordmark">narasi<br>bogor</div>
+  </div>
 
-    <section class="chapter" id="bab1">
-      <span class="ch-num">BAB 1</span>
-      <h2>Pengenalan Sistem &amp; Standar Gaya Headline Gen-Z</h2>
-      <p>Website ini dirancang sebagai <b>Newsroom Studio</b> untuk memproduksi konten berita harian dengan cepat, konsisten, dan dekat dengan pembaca muda di seluruh Indonesia. Meskipun halaman kerja (*workspace*) bertema putih bersih agar nyaman di mata redaksi, hasil gambar postingan tetap mempertahankan <b>identitas visual Biru Navy (<code>#001F3E</code>) &amp; Biru Muda (<code>#38BDF8</code>)</b> khas Narasi Pemuda Bogor.</p>
+  <div class="card">
+    <h2>1. Menu Studio Manual (Bikin 1 Berita Dadakan / Kiriman Warga)</h2>
+    <div class="step"><div class="num">1</div><div><b>Tulis Judul:</b> Ketik judul di kotak Headline. Kasih tanda <code>*bintang*</code> di kata penting supaya warnanya otomatis <b>biru muda</b> (contoh: <code>Hujan Deras, Air *Katulampa Siaga 3*</code>).</div></div>
+    <div class="step"><div class="num">2</div><div><b>Pasang Foto:</b> Upload foto dari galeri, tekan <code>Ctrl + V</code> dari WhatsApp, atau klik <b>🔍 Cari Foto Sesuai Headline</b>.</div></div>
+    <div class="step"><div class="num">3</div><div><b>Geser Foto:</b> Tahan &amp; geser langsung fotonya di gambar biru sebelah kanan biar pas, <i>scroll</i> untuk <i>zoom</i>.</div></div>
+    <div class="step"><div class="num">4</div><div><b>Ambil Hasilnya:</b> Klik <b>Salin Caption</b> lalu klik <b>Unduh Gambar (PNG)</b>. Siap upload!</div></div>
+  </div>
 
-      <h3>Prinsip Utama Headline: Hangat, Interaktif &amp; Tidak Kaku</h3>
-      <p>Sistem secara otomatis menulis ulang judul berita dari portal media asal agar <b>tidak copas</b> dan tidak terdengar kaku seperti rilis kehumasan pemerintah:</p>
+  <div class="card">
+    <h2>2. Menu Otomasi 07:00 (Jadwal Otomatis ke Facebook)</h2>
+    <div class="step"><div class="num">1</div><div><b>Buka Kunci PIN:</b> Klik tab <b>Otomasi 07:00</b> &rarr; klik tombol <b>🔒 PIN</b> di kanan atas &rarr; masukkan PIN Admin tim.</div></div>
+    <div class="step"><div class="num">2</div><div><b>Lihat Daftar Berita:</b> Tiap jam 7 pagi berita sudah siap di tab <b>Menunggu</b>. Kalau mau tarik berita baru kapan saja, klik <b>🔄 Tarik Berita Relatable</b>.</div></div>
+    <div class="step"><div class="num">3</div><div><b>Pilih Foto &amp; Cek Judul:</b> Klik beritanya &rarr; pilih foto paling jelas dari kotak-kotak foto kecil &rarr; baca sekilas judul &amp; caption-nya.</div></div>
+    <div class="step"><div class="num">4</div><div><b>Klik Tombol Keputusan:</b><br>• <b>✓ Setujui &amp; Jadwalkan</b> (Hijau) = Otomatis tayang di Facebook sesuai jamnya.<br>• <b>⚡ Tayang</b> (Kuning) = Langsung tayang detik ini juga.<br>• <b>✕ Tolak</b> (Merah) = Buang berita kalau kurang cocok.</div></div>
+  </div>
 
-      <div class="compare-grid">
-        <div class="box-bad">
-          <b>❌ Gaya Kaku / Kehumasan (Hindari)</b>
-          <ul style="margin:8px 0 0">
-            <li>Pemerintah Kabupaten Wacanakan Pembangunan RSUD di Parung Panjang</li>
-            <li>Pascabanjir, Puskesmas Citeureup Berikan Layanan Kesehatan Gratis</li>
-            <li>Seleksi Pemain Sepak Bola Muda Digelar di Stadion Pakansari</li>
-          </ul>
-        </div>
-        <div class="box-good">
-          <b>✅ Gaya Gen-Z Narasi Pemuda Bogor (Gunakan)</b>
-          <ul style="margin:8px 0 0">
-            <li>PARUNG PANJANG BAKAL PUNYA *RUMAH SAKIT DAERAH* SENDIRI?</li>
-            <li>BANJIR SURUT, PUSKESMAS CITEUREUP *GELAR PENGOBATAN GRATIS* UNTUK WARGA TERDAMPAK</li>
-            <li>DARI PAKANSARI, *CALON BINTANG SEPAKBOLA* INDONESIA BERSIAP MENDUNIA!</li>
-          </ul>
-        </div>
+  <div class="card">
+    <h2>3. Patokan Simpel Biar Gak Salah Posting</h2>
+    <div class="grid-2">
+      <div class="dont">
+        <b style="color:#b91c1c;">❌ Jangan Seperti Ini:</b><br>
+        • Jangan HURUF BESAR SEMUA.<br>
+        • Jangan copas judul berita asli.<br>
+        • Jangan tanya <i>"Setuju atau Kontra?"</i> di berita musibah/kebakaran.
       </div>
-    </section>
-
-    <section class="chapter" id="bab2">
-      <span class="ch-num">BAB 2</span>
-      <h2>Cara Menjalankan Aplikasi di Komputer (Localhost)</h2>
-      <ol>
-        <li>Buka folder proyek <code>frame-narasi-pemuda-bogor</code> di komputer Anda.</li>
-        <li>Klik dua kali file <b><code>jalankan-localhost.bat</code></b> (atau buka terminal lalu jalankan perintah <code>npm start</code>).</li>
-        <li>Browser akan terbuka secara otomatis menuju alamat <code>http://localhost:3000</code>.</li>
-        <li>Biarkan jendela terminal tetap terbuka selama Anda menggunakan fitur pencari foto otomatis, penarik berita nasional, maupun penjadwalan jam 07:00 WIB.</li>
-      </ol>
-      <div class="callout">
-        <b>Catatan Penting:</b> Seluruh fitur pintar (Pencari Foto Otomatis, Proxy Gambar Anti-CORS, Tarik Berita Nasional, &amp; Verifikasi PIN) berjalan di atas server Node.js <code>http://localhost:3000</code>.
+      <div class="do">
+        <b style="color:#15803d;">✅ Buat Seperti Ini:</b><br>
+        • Huruf besar di awal kata saja.<br>
+        • Pakai kalimat santai yang masuk akal sesuai isi berita.<br>
+        • Selesai pakai di komputer umum, klik <b>🔓 Verified</b> untuk kunci PIN lagi.
       </div>
-    </section>
-
-    <section class="chapter" id="bab3">
-      <span class="ch-num">BAB 3</span>
-      <h2>Panduan Tab 1: Studio Manual (Bikin Cepat Satuan)</h2>
-      <p>Gunakan tab <b>Studio Manual</b> ketika Anda ingin membuat satu konten berita secara instan:</p>
-      <ol>
-        <li><b>Mengisi Headline &amp; Mengubah ke Gaya Gen-Z:</b>
-          <ul>
-            <li>Ketik headline sendiri atau tempel judul berita dari portal mana saja ke kotak <b>2. Headline</b>.</li>
-            <li>Klik tombol <b><code>✦ Ubah ke Gaya Gen-Z</code></b> di kanan atas kotak headline agar AI mengubah judul kaku menjadi huruf kapital interaktif secara otomatis.</li>
-            <li>Apit 2–4 kata kunci terpenting dengan tanda bintang (contoh: <code>*IKON UNIK*</code>) agar tampil berwarna biru muda pada frame.</li>
-          </ul>
-        </li>
-        <li><b>Memasang atau Mencari Foto Otomatis:</b>
-          <ul>
-            <li><b>Cara Otomatis:</b> Setelah mengisi headline, klik <b><code>🔍 Cari Foto Sesuai Headline</code></b>. Sistem akan mencarikan beberapa kandidat foto nyata yang relevan—klik thumbnail untuk memilihnya.</li>
-            <li><b>Cara Manual:</b> Klik kotak upload, tarik file gambar, atau tekan <b><code>Ctrl + V</code></b> langsung setelah menyalin foto dari WhatsApp.</li>
-            <li><b>Mengatur Posisi Foto:</b> Geser (*drag*) foto langsung di kanvas pratinjau sebelah kanan, dan putar *scroll* mouse untuk memperbesar (*zoom*).</li>
-          </ul>
-        </li>
-        <li><b>Caption SEO Otomatis:</b>
-          <ul>
-            <li>Begitu headline selesai diketik, model AI otomatis menyusun caption Facebook 4 paragraf yang humanis, informatif, kritis alami, dan hangat di kotak <b>Caption SEO</b>.</li>
-            <li>Klik <b><code>Salin Caption</code></b> untuk menyalin teks, dan klik <b><code>Unduh Gambar (PNG)</code></b> (atau <b><code>Salin Foto</code></b>) untuk mengunggahnya ke Facebook.</li>
-          </ul>
-        </li>
-      </ol>
-    </section>
-
-    <section class="chapter" id="bab4">
-      <span class="ch-num">BAB 4</span>
-      <h2>Panduan Tab 2: Otomasi Jam 07:00 WIB &amp; Verifikasi Admin</h2>
-      <p>Tab <b>Otomasi 07:00</b> memudahkan Anda menyiapkan hingga <b>20 berita nasional terpilih per hari</b> secara terjadwal namun tetap 100% di bawah kendali verifikasi Anda.</p>
-
-      <h3>Alur Kerja Rutin Pagi Hari (5–10 Menit)</h3>
-      <ol>
-        <li><b>Penarikan Berita Nasional:</b>
-          <ul>
-            <li>Setiap pukul <b>07:00 WIB</b> (saat server menyala), sistem otomatis mengambil berita aktual nasional dari sumber terpercaya, mengubah seluruh judulnya menjadi gaya Gen-Z, mencarikan foto yang relevan untuk masing-masing berita, dan menyusun 20 jam tayang *Prime Time* (07:30 – 21:30 WIB).</li>
-            <li>Anda juga bisa menarik berita kapan saja dengan memilih cakupan (<i>Berita Nasional Indonesia</i> atau <i>Fokus Lokal Bogor &amp; Jabar</i>) lalu klik <b><code>🔄 Tarik Berita Nasional &amp; Cari Foto Otomatis</code></b>.</li>
-          </ul>
-        </li>
-        <li><b>Verifikasi PIN Admin:</b>
-          <ul>
-            <li>Masukkan PIN Admin saat diminta (PIN awal: <code>1234</code>). Indikator di kanan atas akan berubah menjadi hijau <b><code>🔓 Verified</code></b>.</li>
-          </ul>
-        </li>
-        <li><b>Pemeriksaan &amp; Persetujuan (Human-in-the-Loop):</b>
-          <ul>
-            <li>Klik salah satu kartu berita di daftar <b>Menunggu</b> untuk melihat hasil frame biru di sebelah kanan.</li>
-            <li>Klik <b><code>Cek Artikel Asli ↗</code></b> untuk memastikan akurasi fakta dari berita sumber.</li>
-            <li>Jika foto kurang pas, pilih thumbnail foto lain di deretan <b>Foto Otomatis Sesuai Berita</b>, klik <b><code>🔍 Cari Ulang Foto</code></b>, atau unggah foto sendiri.</li>
-            <li>Klik <b><code>✦ Sempurnakan via AI</code></b> bila ingin AI menulis ulang caption khusus yang lebih mendalam untuk berita tersebut.</li>
-            <li>Klik <b><code>✓ Setujui &amp; Jadwalkan</code></b> untuk menyetujui satu berita, <b><code>⚡ Tayang</code></b> untuk memposting saat itu juga, atau <b><code>✕ Tolak</code></b> untuk membuang berita yang kurang cocok.</li>
-          </ul>
-        </li>
-      </ol>
-    </section>
-
-    <section class="chapter" id="bab5">
-      <span class="ch-num">BAB 5</span>
-      <h2>Pengaturan Model AI (Gemini / Cloud Gratis / Groq / Ollama)</h2>
-      <p>Klik tombol <b><code>✦ AI</code></b> di pojok kanan atas sidebar untuk memilih mesin kecerdasan buatan:</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Pilihan Provider</th>
-            <th>Kebutuhan API Key</th>
-            <th>Keterangan Penggunaan</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>Otomatis (Default)</b></td>
-            <td>Opsional</td>
-            <td>Langsung aktif memakai AI Cloud Gratis jika belum ada API Key, dan otomatis memakai Gemini begitu API Key diisi.</td>
-          </tr>
-          <tr>
-            <td><b>Google Gemini (<code>gemini-2.5-flash</code>)</b></td>
-            <td>Gratis dari Google AI Studio</td>
-            <td><b>Paling direkomendasikan</b> untuk bahasa Indonesia yang paling natural, hangat, dan cepat saat menulis ulang 20 headline sekaligus.</td>
-          </tr>
-          <tr>
-            <td><b>Groq / OpenAI</b></td>
-            <td>API Key Groq / OpenAI</td>
-            <td>Alternatif sangat cepat menggunakan model <code>llama-3.3-70b-versatile</code> atau <code>gpt-4o-mini</code>.</td>
-          </tr>
-          <tr>
-            <td><b>Ollama Lokal</b></td>
-            <td>Tanpa Key (Offline)</td>
-            <td>Berjalan 100% lokal di komputer Anda melalui <code>http://127.0.0.1:11434</code>.</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="chapter" id="bab6">
-      <span class="ch-num">BAB 6</span>
-      <h2>Menghubungkan Halaman Facebook Resmi (Meta Graph API)</h2>
-      <p>Secara bawaan, sistem berjalan dalam <b>Mode Simulasi Lokal</b> (menyimpan gambar PNG terjadwal di folder <code>data/scheduled-posts/</code>) agar Anda aman berlatih tanpa takut salah unggah ke publik.</p>
-      <p>Untuk menyambungkan langsung ke Halaman Facebook <b>Narasi Pemuda Bogor</b>:</p>
-      <ol>
-        <li>Buka <a href="https://developers.facebook.com/" target="_blank" rel="noopener">Meta for Developers</a> dan buat aplikasi bertipe <b>Business</b>.</li>
-        <li>Buat <b>Page Access Token</b> untuk Halaman <i>Narasi Pemuda Bogor</i> dengan izin <code>pages_manage_posts</code> dan <code>pages_read_engagement</code>.</li>
-        <li>Salin <b>Page ID</b> Halaman Facebook Anda serta <b>Page Access Token</b> tersebut.</li>
-        <li>Di website studio, klik tombol <b><code>⚙ Jadwal &amp; FB</code></b> (pada tab Otomasi 07:00), masukkan Page ID dan Token, ganti PIN Admin standar <code>1234</code> menjadi PIN rahasia Anda, lalu klik <b>Simpan Pengaturan</b>.</li>
-        <li>Status akan berubah menjadi hijau <b><code>● FB Page Terhubung</code></b>. Setiap berita yang Anda klik <b>Setujui &amp; Jadwalkan</b> akan langsung masuk ke daftar <i>Scheduled Posts</i> resmi di Meta Business Suite!</li>
-      </ol>
-    </section>
-
-    <section class="chapter" id="bab7">
-      <span class="ch-num">BAB 7</span>
-      <h2>Etika Visual, Keamanan &amp; Penyelesaian Masalah</h2>
-      <ul>
-        <li><b>Verifikasi Visual Sebelum Approve:</b> Pencari foto otomatis mengambil gambar berdasarkan kata kunci berita. Selalu pastikan foto yang tampil di frame sesuai konteks, sopan, dan tidak memuat watermark mencolok milik pihak lain sebelum menekan tombol <i>Setujui</i>.</li>
-        <li><b>Kerahasiaan File <code>.env</code>:</b> Jangan pernah membagikan file <code>.env</code> ke publik atau mengunggahnya ke repositori Git terbuka karena berisi PIN Admin, API Key AI, dan Token Facebook Anda.</li>
-        <li><b>Jika Foto Otomatis Gagal Dimuat:</b> Pastikan koneksi internet aktif dan aplikasi dibuka melalui <code>http://localhost:3000</code> (bukan klik langsung <code>file:///</code>). Anda juga selalu bisa klik <code>🔍 Cari Ulang Foto</code> atau tempel foto manual dengan <code>Ctrl + V</code>.</li>
-        <li><b>Jika Lupa PIN Admin:</b> Buka file <code>.env</code> di dalam folder proyek menggunakan Notepad, lihat atau ubah baris <code>ADMIN_PIN=1234</code>, lalu jalankan ulang <code>jalankan-localhost.bat</code>.</li>
-      </ul>
-    </section>
-
-    <section class="chapter" id="bab8">
-      <span class="ch-num">BAB 8</span>
-      <h2>Deploy Cloud Gratis (Netlify + Supabase + Cron 07:00 WIB)</h2>
-      <p>Proyek ini sudah dilengkapi arsitektur <i>serverless</i> lengkap (<code>netlify.toml</code>, <code>netlify/functions/</code>, dan <code>supabase/schema.sql</code>) agar bisa di-online-kan gratis dan diakses dari HP maupun laptop kapan saja:</p>
-      <ol>
-        <li><b>Database Supabase Gratis:</b> Buat proyek gratis di Supabase, buka <i>SQL Editor</i>, lalu jalankan seluruh isi file <code>supabase/schema.sql</code>. Ambil <code>SUPABASE_URL</code> dan <code>SUPABASE_SERVICE_ROLE_KEY</code> dari menu <i>Project Settings → API</i>.</li>
-        <li><b>Token Permanen Facebook:</b> Pada menu <code>⚙ Jadwal &amp; FB</code> di aplikasi, klik <b><code>🔑 Ubah Token 1 Jam Jadi Permanen</code></b>, masukkan App ID, App Secret, dan User Token dari Meta Graph API Explorer, lalu klik <b><code>🔌 Uji Koneksi Halaman Facebook</code></b> untuk memastikan Halaman terhubung.</li>
-        <li><b>Deploy ke Netlify:</b> Unggah folder proyek ke repositori GitHub (Private), hubungkan ke Netlify, lalu isi <i>Environment Variables</i> di Netlify: <code>ADMIN_PIN</code> (ganti dengan PIN rahasia!), <code>SUPABASE_URL</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>, <code>GEMINI_API_KEY</code>, <code>FB_PAGE_ID</code>, dan <code>FB_PAGE_ACCESS_TOKEN</code>.</li>
-        <li><b>Otomatis Jam 07:00 WIB:</b> Netlify Scheduled Function (<code>morning-cron</code> pada jadwal <code>0 0 * * *</code> UTC = 07:00 WIB) otomatis menyiapkan 20 draft berita setiap pagi ke Supabase—dan tidak ada satu pun yang tayang ke Facebook sebelum Anda membuka dashboard dan memverifikasinya dengan PIN Admin!</li>
-      </ol>
-    </section>
-  </article>
+    </div>
+  </div>
 </div>
 </body>
 </html>

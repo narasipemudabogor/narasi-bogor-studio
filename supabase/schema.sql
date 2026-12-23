@@ -39,9 +39,13 @@ create table if not exists public.system_meta (
   updated_at timestamptz default now()
 );
 
--- 3. Aktifkan Row Level Security (Hanya Backend Serverless dengan SERVICE_ROLE_KEY yang bisa baca/tulis)
+-- 3. Aktifkan Row Level Security & Berikan Hak Akses Penuh ke Backend (service_role)
 alter table public.news_queue enable row level security;
 alter table public.system_meta enable row level security;
+
+grant usage on schema public to service_role;
+grant all on table public.news_queue to service_role;
+grant all on table public.system_meta to service_role;
 
 -- 4. Bucket Storage Publik untuk Gambar Frame PNG 1080x1350 yang sudah disetujui
 insert into storage.buckets (id, name, public)

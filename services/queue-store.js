@@ -2,17 +2,51 @@
  * Penyimpanan Antrean Berita, Keamanan Verifikasi PIN Admin, & Bank Foto Lokal Bogor
  */
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 
+const IS_SERVERLESS = Boolean(
+  process.env.NETLIFY ||
+  process.env.AWS_LAMBDA_FUNCTION_NAME ||
+  process.env.LAMBDA_TASK_ROOT
+);
+
 const ROOT = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT, 'data');
+const DATA_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), 'narasi-bogor-data')
+  : path.join(ROOT, 'data');
 const SCHEDULED_DIR = path.join(DATA_DIR, 'scheduled-posts');
-const STOCK_DIR = path.join(ROOT, 'assets', 'bogor-stock');
+
+function resolveStockDir() {
+  const candidates = [
+    path.join(process.cwd(), 'assets', 'bogor-stock'),
+    path.join(ROOT, 'assets', 'bogor-stock'),
+    path.resolve(__dirname, '..', '..', 'assets', 'bogor-stock'),
+  ];
+  for (const dir of candidates) {
+    try {
+      if (fs.existsSync(dir)) return dir;
+    } catch {}
+  }
+  return IS_SERVERLESS
+    ? path.join(os.tmpdir(), 'narasi-bogor-stock')
+    : path.join(ROOT, 'assets', 'bogor-stock');
+}
+
+const STOCK_DIR = resolveStockDir();
 const QUEUE_FILE = path.join(DATA_DIR, 'queue-v3.json');
 
-for (const dir of [DATA_DIR, SCHEDULED_DIR, STOCK_DIR]) {
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+function ensureDirSafe(dir) {
+  try {
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  } catch {}
+}
+
+if (!IS_SERVERLESS) {
+  for (const dir of [DATA_DIR, SCHEDULED_DIR, STOCK_DIR]) {
+    ensureDirSafe(dir);
+  }
 }
 
 // Secret sesi acak per proses + turunan PIN agar token tidak bisa dipalsukan
@@ -77,6 +111,7 @@ function loadState() {
 }
 
 function saveState(state) {
+  ensureDirSafe(DATA_DIR);
   fs.writeFileSync(QUEUE_FILE, JSON.stringify(state, null, 2), 'utf8');
   return state;
 }
@@ -126,7 +161,9 @@ function saveUploadedStockPhoto({ filename, dataUrl, category = 'kota' }) {
     .replace(/^-|-$/g, '')
     .slice(0, 32) || 'foto';
   const finalName = `${category}-${safeBase}-${Date.now().toString().slice(-5)}.${ext}`;
-  const dest = path.join(STOCK_DIR, finalName);
+  const targetDir = IS_SERVERLESS ? path.join(os.tmpdir(), 'narasi-bogor-stock') : STOCK_DIR;
+  ensureDirSafe(targetDir);
+  const dest = path.join(targetDir, finalName);
   fs.writeFileSync(dest, Buffer.from(m[2], 'base64'));
   return {
     filename: finalName,
@@ -139,6 +176,7 @@ function saveRenderedPostPng(itemId, pngDataUrl) {
   const m = /^data:image\/png;base64,(.+)$/i.exec(pngDataUrl || '');
   if (!m) throw new Error('Data gambar PNG hasil render tidak valid');
   const fileName = `post-${itemId}.png`;
+  ensureDirSafe(SCHEDULED_DIR);
   const filePath = path.join(SCHEDULED_DIR, fileName);
   const buffer = Buffer.from(m[1], 'base64');
   fs.writeFileSync(filePath, buffer);

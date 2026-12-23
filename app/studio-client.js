@@ -188,7 +188,8 @@
       });
       const data = await resp.json();
       if (!resp.ok || !data.ok) {
-        $('pinHint').innerHTML = `<b style="color:#dc2626">${data.error || 'PIN salah'}</b>`;
+        const msg = data.error || data.errorMessage || `Gagal verifikasi (HTTP ${resp.status})`;
+        $('pinHint').innerHTML = `<b style="color:#dc2626">${msg}</b>`;
         return;
       }
       adminToken = data.token;
@@ -201,7 +202,7 @@
       pendingPinCallback = null;
       if (cb) cb();
     } catch {
-      $('pinHint').textContent = 'Gagal menghubungi server localhost.';
+      $('pinHint').textContent = 'Gagal menghubungi server.';
     }
   }
 

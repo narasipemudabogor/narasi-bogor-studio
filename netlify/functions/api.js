@@ -22,8 +22,17 @@ function jsonRes(statusCode, payload) {
 
 exports.handler = async (event) => {
   const cfg = Runtime.getRuntimeConfig();
-  const rawPath = event.path || '';
-  const urlPath = rawPath.replace(/^\/\.netlify\/functions\/api/, '/api') || '/api';
+  let rawPath = event.path || '';
+  if (event.rawUrl) {
+    try {
+      rawPath = new URL(event.rawUrl).pathname;
+    } catch {}
+  }
+  const urlPath =
+    rawPath
+      .replace(/^\/\.netlify\/functions\/api/, '/api')
+      .replace(/^\/api\/api(\/|$)/, '/api$1')
+      .replace(/\/+$/, '') || '/api';
   const method = (event.httpMethod || 'GET').toUpperCase();
   const query = event.queryStringParameters || {};
   const headers = Object.fromEntries(
@@ -112,10 +121,15 @@ exports.handler = async (event) => {
 
     if (urlPath === '/api/auth/verify' && method === 'POST') {
       const body = parseBody();
-      if (String(body.pin || '').trim() !== String(cfg.ADMIN_PIN).trim()) {
-        return jsonRes(403, { ok: false, error: 'PIN Admin tidak sesuai.' });
+      const expectedPin = String(cfg.ADMIN_PIN || '1234').trim();
+      if (String(body.pin || '').trim() !== expectedPin) {
+        const hint =
+          expectedPin === '1234'
+            ? 'PIN salah (masih memakai PIN standar 1234).'
+            : `PIN salah (masukkan PIN ${expectedPin.length} karakter yang Anda atur di ADMIN_PIN Netlify).`;
+        return jsonRes(403, { ok: false, error: hint });
       }
-      return jsonRes(200, { ok: true, token: CloudStore.createStatelessAdminToken(cfg.ADMIN_PIN) });
+      return jsonRes(200, { ok: true, token: CloudStore.createStatelessAdminToken(expectedPin) });
     }
 
     // Uji Koneksi Halaman Facebook & Tukar Token Permanen

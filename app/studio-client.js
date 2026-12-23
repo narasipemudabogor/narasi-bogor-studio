@@ -294,7 +294,9 @@
   });
 
   function updateAutoHeaderUI() {
-    $('scheduleInfoLabel').innerHTML = `⏰ Update Pagi: <b>${queueState.autoFetchTime} WIB</b> (${queueState.dailyTarget} berita/hari)`;
+    const ft = queueState.autoFetchTime || '07:00';
+    const dt = Number(queueState.dailyTarget) || 20;
+    $('scheduleInfoLabel').innerHTML = `⏰ Update Pagi: <b>${ft} WIB</b> (${dt} berita/hari)`;
     const fbEl = $('fbStatusBadge');
     if (queueState.fbConnected) {
       fbEl.className = 'dot-status live';
@@ -559,38 +561,59 @@
       const btn = $('fetchNowBtn');
       const old = btn.textContent;
       btn.disabled = true;
-      btn.textContent = '⏳ Membaca artikel, susun hook Gen-Z & ambil foto...';
-      try {
-        const resp = await fetch('/api/news/fetch-now', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Admin-Token': adminToken,
-          },
-          body: JSON.stringify({
-            count: queueState.dailyTarget,
-            scope: $('newsScopeSelect').value,
-          }),
-        });
-        const data = await resp.json();
-        if (resp.status === 401) {
-          adminVerified = false;
-          if ($('aiKeyBanner') && typeof data === 'object' && data && 'hasAiKey' in data) { $('aiKeyBanner').hidden = Boolean(data.hasAiKey); }
-      updateAdminBadgeUI();
-          throw new Error('Sesi PIN berakhir, silakan klik lagi untuk verifikasi.');
-        }
-        if (!resp.ok || !data.ok) throw new Error(data.error || 'Gagal menarik berita');
+      const baseScope = $('newsScopeSelect').value || 'all';
+      const targetTotal = Math.max(1, Math.min(25, Number(queueState.dailyTarget) || 20));
+      const batchSize = 4;
+      let totalFetched = 0;
 
-        queueState.items = data.items || [];
-        queueState.stockPhotos = data.stockPhotos || queueState.stockPhotos;
-        showToast(`Berhasil menyiapkan ${data.fetchedCount} berita ringan Gen-Z beserta kronologi & foto media!`);
-        queueState.filter = 'pending_review';
-        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'pending_review'));
-        renderQueueList();
-        const first = getFilteredQueueItems()[0];
-        if (first) await selectQueueItem(first.id);
+      try {
+        for (let offset = 0; offset < targetTotal; offset += batchSize) {
+          const isAppend = offset > 0;
+          const want = Math.min(batchSize, targetTotal - offset);
+          btn.textContent = `⏳ Menyiapkan berita & foto (${totalFetched}/${targetTotal})...`;
+
+          const resp = await fetch('/api/news/fetch-now', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Admin-Token': adminToken,
+            },
+            body: JSON.stringify({
+              count: want,
+              scope: isAppend ? `${baseScope}+append` : baseScope,
+            }),
+          });
+          const data = await resp.json();
+          if (resp.status === 401) {
+            adminVerified = false;
+            updateAdminBadgeUI();
+            throw new Error('Sesi PIN berakhir, silakan klik lagi untuk verifikasi.');
+          }
+          if (!resp.ok || !data.ok) throw new Error(data.error || 'Gagal menarik berita');
+
+          const got = Number(data.fetchedCount) || 0;
+          totalFetched += got;
+          queueState.items = data.items || [];
+          queueState.stockPhotos = data.stockPhotos || queueState.stockPhotos;
+          queueState.filter = 'pending_review';
+          document.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'pending_review'));
+          renderQueueList();
+
+          if (!isAppend) {
+            const first = getFilteredQueueItems()[0];
+            if (first) await selectQueueItem(first.id);
+          }
+
+          if (got < want) break;
+        }
+
+        showToast(`Berhasil menyiapkan ${totalFetched} berita ringan Gen-Z beserta kronologi & foto media!`);
       } catch (err) {
-        showToast(err.message, true);
+        if (totalFetched > 0) {
+          showToast(`Berhasil memuat ${totalFetched} berita (sebagian batch terhenti: ${err.message}).`);
+        } else {
+          showToast(err.message, true);
+        }
       } finally {
         btn.disabled = false;
         btn.textContent = old;
@@ -837,12 +860,12 @@
         adminToken = data.token;
         sessionStorage.setItem('npb_admin_token', adminToken);
       }
-      queueState.fbConnected = Boolean(data.fbConnected);
-      queueState.autoFetchTime = data.autoFetchTime;
-      queueState.dailyTarget = data.dailyTarget;
+      if (data.fbConnected !== undefined) queueState.fbConnected = Boolean(data.fbConnected);
+      if (data.autoFetchTime) queueState.autoFetchTime = data.autoFetchTime;
+      if (data.dailyTarget) queueState.dailyTarget = Number(data.dailyTarget) || 20;
       updateAutoHeaderUI();
       $('adminSettingsModal').hidden = true;
-      showToast('Pengaturan berhasil disimpan.');
+      showToast(data.message || 'Pengaturan berhasil disimpan.');
     } catch (err) {
       showToast(err.message, true);
     }

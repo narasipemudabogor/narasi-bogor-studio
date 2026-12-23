@@ -46,6 +46,10 @@ function extractJsonObject(rawText) {
 
 async function callCloudAIJson(userPrompt, cfg) {
   const mode = (cfg.AI_PROVIDER || 'auto').toLowerCase();
+  const isServerless = Boolean(
+    process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT
+  );
+  const aiTimeoutMs = isServerless ? 7500 : 18000;
 
   if ((mode === 'gemini' || (mode === 'auto' && cfg.GEMINI_API_KEY)) && cfg.GEMINI_API_KEY) {
     const model = cfg.GEMINI_MODEL || 'gemini-2.5-flash';
@@ -53,7 +57,7 @@ async function callCloudAIJson(userPrompt, cfg) {
     const resp = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.timeout(aiTimeoutMs),
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
         generationConfig: { temperature: 0.7, maxOutputTokens: 2000, responseMimeType: 'application/json' },
@@ -156,22 +160,41 @@ async function generateCaptionCloud(rawHeadline, articleContext, cfg) {
   };
 }
 
-async function executeNewsFetchAndStore({ count, scope = 'all', markAutoDate = null, cfg }) {
-  // Di Serverless Netlify (batas timeout ~10-26 dtk), ambil default 10-20 berita dengan efisien
-  const limit = Math.max(1, Math.min(20, Number(count) || Number(cfg.DAILY_TARGET) || 20));
+async function executeNewsFetchAndStore({ count, scope = 'all', append = false, markAutoDate = null, cfg }) {
+  const isAppend = Boolean(append) || /\+append$/i.test(String(scope || ''));
+  const cleanScope = String(scope || 'all').replace(/\+append$/i, '') || 'all';
+  const isServerless = Boolean(
+    process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT
+  );
+  // Batasi jumlah item per 1 panggilan serverless agar selalu selesai di bawah batas timeout 10-26 dtk Netlify Free
+  const maxPerCall = isServerless ? 8 : 20;
+  const limit = Math.max(1, Math.min(maxPerCall, Number(count) || Number(cfg.DAILY_TARGET) || 20));
   const currentState = await CloudStore.loadQueueState(cfg);
+
+  const dedupSeed = isAppend
+    ? (currentState.items || []).map((it) => ({ ...it, status: 'scheduled' }))
+    : currentState.items || [];
 
   const fetched = await NewsFetcher.fetchLatestNationalNews({
     limit,
-    scope,
-    existingItems: currentState.items || [],
+    scope: cleanScope,
+    existingItems: dedupSeed,
     callAiJsonFn: (prompt) => callCloudAIJson(prompt, cfg),
     pickLocalStockFn: CloudStore.pickLocalStockForCategory,
   });
 
-  const slots = NewsFetcher.generateDailyScheduleSlots(fetched.length, new Date());
+  const existingPendingCount = isAppend
+    ? (currentState.items || []).filter((it) => it.status === 'pending_review').length
+    : 0;
+  const totalSlots = NewsFetcher.generateDailyScheduleSlots(
+    Math.max(Number(cfg.DAILY_TARGET) || 20, existingPendingCount + fetched.length),
+    new Date()
+  );
+  const slots = totalSlots.slice(existingPendingCount, existingPendingCount + fetched.length);
+
   const stored = await CloudStore.replacePendingWithFreshItems(fetched, slots, {
     markAutoDate,
+    append: isAppend,
     env: cfg,
   });
 

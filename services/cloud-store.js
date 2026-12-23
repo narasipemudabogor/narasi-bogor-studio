@@ -155,8 +155,42 @@ async function loadQueueState(env = process.env) {
   };
 }
 
-async function replacePendingWithFreshItems(fetchedList, slots, { markAutoDate = null, env = process.env } = {}) {
+async function replacePendingWithFreshItems(
+  fetchedList,
+  slots,
+  { markAutoDate = null, append = false, env = process.env } = {}
+) {
   if (!isSupabaseConfigured(env)) {
+    if (append) {
+      const s = LocalStore.loadState();
+      const added = fetchedList.map((item, idx) => ({
+        id: `npb-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        status: 'pending_review',
+        headline: item.headline,
+        rawTitle: item.rawTitle,
+        topic: item.topic,
+        stockCategory: item.stockCategory,
+        photoUrl: item.photoUrl || LocalStore.pickStockPhotoForCategory(item.stockCategory),
+        photoCandidates: Array.isArray(item.photoCandidates) ? item.photoCandidates : [],
+        photoQuery: item.photoQuery || '',
+        articleExcerpt: item.articleExcerpt || '',
+        caption: item.caption,
+        sourceName: item.sourceName,
+        sourceLink: item.sourceLink,
+        trusted: item.trusted,
+        publishedAt: item.publishedAt,
+        scheduledFor: slots[idx] || new Date(Date.now() + (idx + 1) * 3600 * 1000).toISOString(),
+        createdAt: new Date().toISOString(),
+        verifiedAt: null,
+        fbPostId: null,
+        publishMode: null,
+      }));
+      s.items = [...s.items, ...added].slice(0, 120);
+      s.lastFetchAt = new Date().toISOString();
+      if (markAutoDate) s.lastAutoFetchDate = markAutoDate;
+      LocalStore.saveState(s);
+      return { addedCount: added.length, state: s };
+    }
     const res = LocalStore.addFetchedItemsToQueue(fetchedList, slots);
     if (markAutoDate) {
       const s = LocalStore.loadState();
@@ -170,11 +204,13 @@ async function replacePendingWithFreshItems(fetchedList, slots, { markAutoDate =
   const key = env.SUPABASE_SERVICE_ROLE_KEY.trim();
   const nowIso = new Date().toISOString();
 
-  // 1. Bersihkan draft pending_review lama yang belum disetujui
-  await fetch(`${base}/rest/v1/news_queue?status=eq.pending_review`, {
-    method: 'DELETE',
-    headers: sbHeaders(key),
-  });
+  // 1. Bersihkan draft pending_review lama yang belum disetujui (kecuali mode append batch bertahap)
+  if (!append) {
+    await fetch(`${base}/rest/v1/news_queue?status=eq.pending_review`, {
+      method: 'DELETE',
+      headers: sbHeaders(key),
+    });
+  }
 
   // 2. Masukkan batch berita baru
   const newRows = fetchedList.map((item, idx) =>

@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Narasi Pemuda Bogor – Newsroom &amp; Auto-Schedule Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #0b192c;
+      --card: #0f223b;
+      --card-hi: #142d4d;
+      --line: #1c3557;
+      --txt: #f0f6fc;
+      --mut: #8ba3c7;
+      --bg: #f3f6fb;
+      --panel: #ffffff;
+      --card: #f8fafc;
+      --card-hi: #eff6ff;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --txt: #0f172a;
+      --txt-soft: #334155;
+      --mut: #64748b;
+      --navy: #001F3E;
+      --blue: #0A66C2;
+      --sky: #38BDF8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --blue: #0a66c2;
+      --blue-dark: #084e96;
+      --sky-bg: #e0f2fe;
+      --sky-txt: #0369a1;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --err: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--txt);
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 470px 1fr;
+      grid-template-columns: 485px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      padding: 18px 20px 22px;
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 100vh;
+      overflow-y: auto;
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.03);
+    }
+
+    .brand-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-head img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid var(--line);
+      object-fit: cover;
+      background: var(--navy);
+      box-shadow: 0 2px 6px rgba(0, 31, 62, 0.15);
+    }
+
+    .brand-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-meta h1 {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: 0.2px;
+      color: var(--txt);
+      letter-spacing: -0.1px;
+    }
+
+    .brand-meta p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--mut);
+      font-weight: 500;
+    }
+
+    .head-btns {
+      display: flex;
+      gap: 6px;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .btn-icon {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: #c7daf7;
+      color: var(--txt-soft);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--sky);
+      color: #fff;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: #f0f7ff;
+    }
+
+    .btn-icon.verified {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.1);
+      border-color: #86efac;
+      color: #15803d;
+      background: #f0fdf4;
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 6px;
+      background: #081322;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      color: var(--mut);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--card-hi);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      background: #ffffff;
+      color: var(--blue);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-count {
+      font-size: 10px;
+      padding: 1px 6px;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--sky);
+      background: var(--sky-bg);
+      color: var(--sky-txt);
+      font-weight: 800;
+    }
+
+    .pane[hidden],
+    .inspector[hidden],
+    [hidden] {
+      display: none !important;
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #bfd5f5;
+      margin-bottom: 7px;
+      letter-spacing: 0.6px;
+      color: var(--txt-soft);
+      margin-bottom: 6px;
+    }
+
+    .badge-topic {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky);
+      letter-spacing: 0.2px;
+      background: var(--sky-bg);
+      color: var(--sky-txt);
+      letter-spacing: 0.1px;
+      text-transform: none;
+      max-width: 230px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge-topic.loading {
+      background: rgba(13, 116, 221, 0.25);
+      color: #93c5fd;
+      background: #dbeafe;
+      color: #1d4ed8;
+      animation: pulse 1.2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.55;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .link-btn {
+      background: none;
+      border: 0;
+      color: var(--sky);
+      color: var(--blue);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .dropzone {
+      position: relative;
+      border: 1.5px dashed #2b4c79;
+      border: 1.5px dashed var(--line-strong);
+      background: var(--card);
+      border-radius: 11px;
+      padding: 14px 13px;
+      padding: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--sky);
+      background: #132b4a;
+      border-color: var(--blue);
+      background: var(--card-hi);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .dz-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .dz-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--sky);
+      background: var(--sky-bg);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .dz-text {
+      text-align: left;
+    }
+
+    .dz-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--txt);
+    }
+
+    .dz-sub {
+      font-size: 10.5px;
+      color: var(--mut);
+      margin-top: 2px;
+    }
+
+    .dz-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--txt);
+    }
+
+    .dz-sub {
+      font-size: 11px;
+      color: var(--mut);
+      margin-top: 2px;
+    }
+
+    textarea,
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="time"],
+    input[type="datetime-local"],
+    select {
+      width: 100%;
+      background: var(--card);
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--txt);
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    textarea.headline-box {
+      min-height: 92px;
+      min-height: 88px;
+      resize: vertical;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    textarea.caption-box {
+      min-height: 215px;
+      min-height: 205px;
+      resize: vertical;
+      font-size: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.54;
+      color: #dbeafe;
+      background: #091729;
+      line-height: 1.56;
+      color: var(--txt-soft);
+      background: var(--card);
+    }
+
+    textarea:focus,
+    input:focus,
+    select:focus {
+      border-color: var(--sky);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--mut);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .hint b {
+      color: var(--sky);
+    }
+
+    .hint a {
+      color: var(--sky);
+      text-decoration: none;
+    }
+
+    textarea:focus,
+    input:focus,
+    select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.1);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--mut);
+      margin-top: 5px;
+      line-height: 1.42;
+    }
+
+    .hint b {
+      color: var(--blue);
+    }
+
+    .hint a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .hint a:hover {
+      text-decoration: underline;
+    }
+
+    .caption-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+    }
+
+    .btn-copy-caption {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: var(--sky-bg);
+      color: var(--sky-txt);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 6px 12px;
+      padding: 6px 13px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    .btn-copy-caption:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    .btn-copy-caption:hover:not(:disabled) {
+      background: #bae6fd;
+    }
+
+    .btn-copy-caption:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .actions {
+      margin-top: auto;
+      padding-top: 4px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0d74dd, #0958a8);
+      background: linear-gradient(135deg, #0a66c2, #084e96);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 15px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(10, 102, 194, 0.32);
+      box-shadow: 0 6px 16px rgba(10, 102, 194, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-ok {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+    }
+
+    .btn-ok:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-ok:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-ok:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-ok:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: #c7daf7;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--txt-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--sky);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: #f8fbff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      background: #fef2f2;
+      color: var(--err);
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.22);
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    /* Otomasi & Antrean Verifikasi */
+    /* Otomasi & Antrean Verifikasi (White Clean Theme) */
+    .auto-status-box {
+      background: #081526;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .auto-status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #c9dcf8;
+      color: var(--txt-soft);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dot-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      color: var(--mut);
+    }
+
+    .dot-status i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      background: var(--warn);
+    }
+
+    .dot-status.live {
+      color: #15803d;
+    }
+
+    .dot-status.live i {
+      background: var(--ok);
+    }
+
+    .auto-bar-btns {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+    }
+
+    .scope-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .scope-row select {
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--mut);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      border-color: var(--sky);
+      color: #fff;
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--card-hi);
+    }
+
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 215px;
+      max-height: 205px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+
+    .q-card {
+      background: var(--card);
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+      transition: all 0.12s;
+    }
+
+    .q-card:hover {
+      background: #132a47;
+    }
+
+    .q-card:hover {
+      border-color: #93c5fd;
+      background: #fafdff;
+    }
+
+    .q-card.selected {
+      border-color: var(--sky);
+      border-color: var(--blue);
+      background: var(--card-hi);
+      box-shadow: 0 2px 8px rgba(10, 102, 194, 0.08);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--mut);
+      margin-bottom: 4px;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .q-badge {
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+    }
+
+    .q-badge.pending_review {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+
+    .q-badge.scheduled {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+
+    .q-badge.published {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+
+    .q-badge.rejected {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .q-badge.pending_review {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .q-badge.scheduled {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .q-badge.published {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .q-badge.rejected {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .q-title {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+      line-height: 1.38;
+      color: var(--txt);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .q-empty {
+      text-align: center;
+      padding: 20px 12px;
+      padding: 18px 12px;
+      color: var(--mut);
+      font-size: 12px;
+      background: var(--card);
+      border-radius: 10px;
+      border: 1px dashed var(--line);
+      border: 1.5px dashed var(--line-strong);
+      line-height: 1.5;
+    }
+
+    .inspector {
+      background: #081526;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .source-ref {
+      font-size: 11px;
+      color: var(--mut);
+      color: var(--txt-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.07);
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+
+    .source-ref a {
+      color: var(--sky);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .source-ref a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .source-ref a:hover {
+      text-decoration: underline;
+    }
+
+    .raw-origin {
+      font-size: 10.5px;
+      color: var(--mut);
+      line-height: 1.35;
+      padding: 0 2px;
+    }
+
+    .stock-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+    }
+
+    .stock-thumb {
+      width: 44px;
+      height: 54px;
+      border-radius: 6px;
+      width: 48px;
+      height: 58px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 2px solid transparent;
+      border: 2px solid var(--line);
+      cursor: pointer;
+      flex-shrink: 0;
+      background: #e2e8f0;
+    }
+
+    .stock-thumb.active {
+      border-color: var(--sky);
+    }
+
+    .stock-thumb.active {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.2);
+    }
+
+    .verify-btns {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 6px;
+    }
+
+    .toast {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+
+    .toast.err {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    /* Stage Kanan */
+    /* Stage Kanan: Tone Putih Clean, Postingan Tetap Biru */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 10px;
+      padding: 26px;
+      gap: 12px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(13, 116, 221, 0.12), transparent 65%),
+        var(--bg);
+      radial-gradient(circle at 50% 35%, rgba(10, 102, 194, 0.06), transparent 68%),
+      linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas {
+      max-width: 100%;
+      max-height: calc(100vh - 84px);
+      border-radius: 6px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(125, 211, 252, 0.12);
+      max-height: calc(100vh - 88px);
+      border-radius: 8px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), 0 4px 16px rgba(0, 31, 62, 0.08);
+      cursor: grab;
+      touch-action: none;
+    }
+
+    canvas.dragging {
+      cursor: grabbing;
+    }
+
+    .stage-tip {
+      font-size: 12px;
+      color: var(--mut);
+    }
+
+    .stage-tip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mut);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 5px 14px;
+      border-radius: 99px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Modals */
+    /* Modals (White Clean) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 9, 18, 0.78);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--panel);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--txt);
+    }
+
+    .modal p.sub {
+      margin: 0 0 15px;
+      font-size: 12px;
+      color: var(--mut);
+      line-height: 1.45;
+    }
+
+    .modal-group {
+      margin-bottom: 12px;
+    }
+
+    .modal-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #bfd5f5;
+      color: var(--txt-soft);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        max-height: none;
+      }
+
+      canvas {
+        max-height: none;
+      }
+    }
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Narasi Pemuda Bogor – Gen-Z National Newsroom Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/studio.css">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand-head">
+        <img id="brandThumb" alt="Logo Narasi Pemuda Bogor">
+        <div class="brand-meta">
+          <h1>Narasi Pemuda Bogor</h1>
+          <p>Newsroom, Verifikasi &amp; Auto-Schedule</p>
+          <p>Gen-Z National Newsroom Studio</p>
+        </div>
+        <div class="head-btns">
+          <button type="button" class="btn-icon" id="adminLockBtn" title="Verifikasi Izin Admin">🔒 Verifikasi</button>
+          <a class="btn-icon" href="modul-panduan.html" target="_blank" title="Buka Buku Modul Panduan Penggunaan">📖
+            Modul</a>
+          <button type="button" class="btn-icon" id="adminLockBtn" title="Verifikasi Izin Admin">🔒 PIN</button>
+          <button type="button" class="btn-icon" id="openAiModalBtn" title="Pengaturan Model AI">✦ AI</button>
+        </div>
+        <div class="layout">
+          <aside class="sidebar">
+            <div class="brand-head">
+              <img id="brandThumb" alt="Logo Narasi Pemuda Bogor">
+              <div class="brand-meta">
+                <h1>Narasi Pemuda Bogor</h1>
+                <p>Gen-Z National Newsroom Studio</p>
+              </div>
+
+      <div>
+        <div class="field-label">
+          <span>2. Headline (Gaya Gen-Z Hangat &amp; Interaktif)</span>
+          <button type="button" class="link-btn" id="manualGenZBtn">✦ Ubah ke Gaya Gen-Z</button>
+        </div>
+        <textarea id="headlineInput" class="headline-box" placeholder="Contoh: *Rp22.000 Sehari* Kata BPS Kamu Gak Miskin Lagi! Emak-emak Ini Ngamuk, Kamu Setuju Siapa?"></textarea>
+        <div class="hint">Apit kata dengan <b>*tanda bintang*</b> untuk sorotan biru muda di frame postingan.</div>
+      </div>
+
+              <!-- TAB 1: STUDIO MANUAL (Tetap sederhana: hanya Upload Foto & Headline + Caption AI) -->
+              <!-- TAB 1: STUDIO MANUAL -->
+              <section class="pane" id="manualPane">
+                <div>
+                  <div class="field-label">
+                    <span>1. Upload Foto</span>
+                    <div class="mode-tabs">
+                      <button type="button" class="tab-btn active" id="tabManualBtn">Studio Manual</button>
+                      <button type="button" class="tab-btn" id="tabAutoBtn">
+                        <span>Otomasi 07:00</span>
+                        <span class="tab-count" id="pendingBadge">0</span>
+                      </button>
+                    </div>
+
+                    <!-- TAB 1: STUDIO MANUAL -->
+                    <section class="pane" id="manualPane">
+                      <div>
+                        <div class="field-label">
+                          <span>1. Foto Berita</span>
+                          <div style="display:flex;gap:10px;align-items:center">
+                            <button type="button" class="link-btn" id="manualAutoPhotoBtn">🔍 Cari Foto Sesuai
+                              Headline</button>
+                            <button type="button" class="link-btn" id="resetPhoto" hidden>Reset posisi</button>
+                            <span>1. Foto Berita</span>
+                            <div style="display:flex;gap:10px;align-items:center">
+                              <button type="button" class="link-btn" id="manualAutoPhotoBtn">🔍 Cari Foto Sesuai
+                                Headline</button>
+                              <button type="button" class="link-btn" id="resetPhoto" hidden>Reset posisi</button>
+                            </div>
+                          </div>
+                          <div class="dropzone" id="dropzone">
+                            <input type="file" id="photoInput" accept="image/*">
+                            <div class="dz-row">
+                              <div class="dz-icon">+</div>
+                              <div class="dz-text">
+                                <div class="dz-title" id="dzTitle">Pilih atau tarik foto ke sini</div>
+                                <div class="dz-title" id="dzTitle">Pilih, tarik foto, atau klik Cari Foto di atas</div>
+                                <div class="dz-sub">Bisa langsung <b>Ctrl + V</b> foto dari WhatsApp</div>
+                              </div>
+                            </div>
+                            <div class="dropzone" id="dropzone">
+                              <input type="file" id="photoInput" accept="image/*">
+                              <div class="dz-row">
+                                <div class="dz-icon">+</div>
+                                <div class="dz-text">
+                                  <div class="dz-title" id="dzTitle">Pilih, tarik foto, atau klik Cari Foto di atas
+                                  </div>
+                                  <div class="dz-sub">Bisa langsung <b>Ctrl + V</b> foto dari WhatsApp</div>
+                                </div>
+                              </div>
+                              <div class="stock-strip" id="manualPhotoStrip" style="margin-top:7px" hidden></div>
+                            </div>
+                            <div class="stock-strip" id="manualPhotoStrip" style="margin-top:7px" hidden></div>
+                          </div>
+
+                          <div>
+                            <div class="field-label">
+                              <span>2. Headline</span>
+                              <span>2. Headline (Gaya Gen-Z Hangat &amp; Interaktif)</span>
+                              <button type="button" class="link-btn" id="manualGenZBtn">✦ Ubah ke Gaya Gen-Z</button>
+                            </div>
+                            <textarea id="headlineInput" class="headline-box"
+                              placeholder="Ketik headline berita di sini... (contoh: Hujan Deras Guyur Kota Bogor, Tinggi Air Bendung *Katulampa Siaga 3*)"></textarea>
+                            <div class="hint">Apit kata dengan <b>*tanda bintang*</b> untuk menyorot warna biru muda.
+                            </div>
+                            <textarea id="headlineInput" class="headline-box"
+                              placeholder="Contoh: DARI PAKANSARI, *CALON BINTANG SEPAKBOLA* INDONESIA BERSIAP MENDUNIA!"></textarea>
+                            <div class="hint">Apit kata dengan <b>*tanda bintang*</b> untuk sorotan biru muda di frame
+                              postingan.</div>
+                            <div>
+                              <div class="field-label">
+                                <span>2. Headline (Gaya Gen-Z Hangat &amp; Interaktif)</span>
+                                <button type="button" class="link-btn" id="manualGenZBtn">✦ Ubah ke Gaya Gen-Z</button>
+                              </div>
+                              <textarea id="headlineInput" class="headline-box"
+                                placeholder="Contoh: DARI PAKANSARI, *CALON BINTANG SEPAKBOLA* INDONESIA BERSIAP MENDUNIA!"></textarea>
+                              <div class="hint">Apit kata dengan <b>*tanda bintang*</b> untuk sorotan biru muda di frame
+                                postingan.</div>
+                            </div>
+
+                            <div>
+                              <div class="field-label">
+                                <span>Caption SEO (AI Model)</span>
+                                <span>Caption SEO (AI Humanis)</span>
+                                <span class="badge-topic" id="topicBadge">✦ Menunggu headline...</span>
+                              </div>
+                              <textarea id="captionOutput" class="caption-box" spellcheck="false"
+                                placeholder="Begitu headline diisi, model AI otomatis menjabarkan caption SEO yang humanis, informatif, kritis, dan hangat..."></textarea>
+                              <textarea id="captionOutput" class="caption-box" spellcheck="false"
+                                placeholder="Begitu headline diisi, model AI otomatis menulis caption SEO yang humanis, hangat, kritis alami, dan dekat dengan pembaca muda..."></textarea>
+                              <div class="caption-footer">
+                                <button type="button" class="link-btn" id="regenCaptionBtn" hidden>↻ Tulis ulang dengan
+                                  AI</button>
+                                <button type="button" class="btn-copy-caption" id="copyCaptionBtn" disabled>Salin
+                                  Caption</button>
+                              </div>
+                              <div>
+                                <div class="field-label">
+                                  <span>Caption SEO (Rincian &amp; Kronologi Berita)</span>
+                                  <span class="badge-topic" id="topicBadge">✦ Menunggu headline...</span>
+                                </div>
+
+                                <div class="actions">
+                                  <button type="button" class="btn-primary" id="downloadBtn">Unduh Gambar (PNG)</button>
+                                  <button type="button" class="btn-secondary" id="copyImgBtn"
+                                    title="Salin gambar ke clipboard">Salin
+                                    Foto</button>
+                                  <textarea id="captionOutput" class="caption-box" spellcheck="false"
+                                    placeholder="Begitu headline diisi, model AI otomatis menyusun caption berita yang menjelaskan rincian &amp; kronologi secara humanis dan hangat..."></textarea>
+                                  <div class="caption-footer">
+                                    <button type="button" class="link-btn" id="regenCaptionBtn" hidden>↻ Tulis ulang
+                                      dengan AI</button>
+                                    <button type="button" class="btn-copy-caption" id="copyCaptionBtn" disabled>Salin
+                                      Caption</button>
+                                  </div>
+                    </section>
+                  </div>
+
+                  <!-- TAB 2: OTOMASI JAM 07:00 PAGI, ANTREAN VERIFIKASI & JADWAL FACEBOOK -->
+                  <section class="pane" id="autoPane" hidden>
+                    <div class="auto-status-box">
+                      <div class="auto-status-top">
+                        <span id="scheduleInfoLabel">⏰ Tarik Otomatis: <b>07:00 WIB</b> (20 berita)</span>
+                        <span id="scheduleInfoLabel">⏰ Update Pagi: <b>07:00 WIB</b> (20 berita/hari)</span>
+                        <span class="dot-status" id="fbStatusBadge"><i></i><span>Mode Simulasi Lokal</span></span>
+                      </div>
+                      <div class="scope-row">
+                        <select id="newsScopeSelect" title="Cakupan Berita">
+                          <option value="all">🌏 Cakupan: Berita Nasional Indonesia (Semua Topik)</option>
+                          <option value="bogor">📍 Cakupan: Fokus Lokal Bogor &amp; Jawa Barat</option>
+                        </select>
+                      </div>
+                      <div class="auto-bar-btns">
+                        <button type="button" class="btn-primary" id="fetchNowBtn"
+                          style="padding:9px 12px;font-size:12px">
+                          🔄 Tarik Berita Bogor Aktual Sekarang
+                          🔄 Tarik Berita Nasional &amp; Cari Foto Otomatis
+                        </button>
+                        <button type="button" class="btn-secondary" id="openAdminSettingsBtn" style="padding:9px 11px">
+                          ⚙ Jadwal &amp; FB
+                        </button>
+                      </div>
+                    </div>
+                    <div class="actions">
+                      <button type="button" class="btn-primary" id="downloadBtn">Unduh Gambar (PNG)</button>
+                      <button type="button" class="btn-secondary" id="copyImgBtn"
+                        title="Salin gambar ke clipboard">Salin Foto</button>
+                    </div>
+                  </section>
+
+                  <div id="autoToast" class="toast" hidden></div>
+
+                  <div class="filter-pills">
+                    <button type="button" class="pill-btn active" data-filter="pending_review" id="fltPending">Menunggu
+                      (0)</button>
+                    <button type="button" class="pill-btn" data-filter="approved" id="fltApproved">Terjadwal
+                      (0)</button>
+                    <button type="button" class="pill-btn" data-filter="rejected" id="fltRejected">Ditolak (0)</button>
+                    <!-- TAB 2: OTOMASI JAM 07:00 PAGI, ANTREAN VERIFIKASI & JADWAL FACEBOOK -->
+                    <section class="pane" id="autoPane" hidden>
+                      <div class="auto-status-box">
+                        <div class="auto-status-top">
+                          <span id="scheduleInfoLabel">⏰ Update Pagi: <b>07:00 WIB</b> (20 berita/hari)</span>
+                          <span class="dot-status" id="fbStatusBadge"><i></i><span>Mode Simulasi Lokal</span></span>
+                        </div>
+
+                        <div id="batchApproveWrap" hidden>
+                          <button type="button" class="btn-ok" id="approveAllBtn"
+                            style="width:100%;padding:9px 12px;font-size:12px">
+                            ✓ Verifikasi &amp; Jadwalkan Semua Draft Menunggu
+                            <div class="scope-row">
+                              <select id="newsScopeSelect" title="Cakupan Berita">
+                                <option value="all">🌏 Cakupan: Berita Nasional Indonesia (Semua Topik)</option>
+                                <option value="bogor">📍 Cakupan: Fokus Lokal Bogor &amp; Jawa Barat</option>
+                              </select>
+                            </div>
+                            <div class="auto-bar-btns">
+                              <button type="button" class="btn-primary" id="fetchNowBtn"
+                                style="padding:9px 12px;font-size:12px">
+                                🔄 Tarik Berita Nasional &amp; Cari Foto Otomatis
+                              </button>
+                              <button type="button" class="btn-secondary" id="openAdminSettingsBtn"
+                                style="padding:9px 11px">
+                                ⚙ Jadwal &amp; FB
+                              </button>
+                            </div>
+                        </div>
+
+                        <div class="queue-list" id="queueList"></div>
+                        <div id="autoToast" class="toast" hidden></div>
+
+                        <!-- Panel Kontrol & Edit untuk Berita yang Dipilih -->
+                        <!-- Panel Kontrol & Edit Berita Terpilih -->
+                        <div class="inspector" id="itemInspector" hidden>
+                          <div class="source-ref">
+                            <span id="inspSourceName">Rujukan Fakta: -</span>
+                            <a id="inspSourceLink" href="#" target="_blank" rel="noopener">Buka Berita Asli ↗</a>
+                            <span id="inspSourceName">Rujukan: -</span>
+                            <a id="inspSourceLink" href="#" target="_blank" rel="noopener">Cek Artikel Asli ↗</a>
+                          </div>
+                          <div class="raw-origin" id="inspRawOrigin"></div>
+                          <div class="filter-pills">
+                            <button type="button" class="pill-btn active" data-filter="pending_review"
+                              id="fltPending">Menunggu (0)</button>
+                            <button type="button" class="pill-btn" data-filter="approved" id="fltApproved">Terjadwal
+                              (0)</button>
+                            <button type="button" class="pill-btn" data-filter="rejected" id="fltRejected">Ditolak
+                              (0)</button>
+                          </div>
+
+                          <div>
+                            <div class="field-label" style="margin-bottom:5px">
+                              <span>Pilih Foto (Bank Foto Bogor / Upload Sendiri)</span>
+                              <div id="batchApproveWrap" hidden>
+                                <button type="button" class="btn-ok" id="approveAllBtn"
+                                  style="width:100%;padding:9px 12px;font-size:12px">
+                                  ✓ Verifikasi &amp; Jadwalkan Semua Draft Menunggu
+                                </button>
+                              </div>
+
+                              <div class="queue-list" id="queueList"></div>
+
+                              <div class="inspector" id="itemInspector" hidden>
+                                <div class="source-ref">
+                                  <span id="inspSourceName">Sumber Fakta: -</span>
+                                  <a id="inspSourceLink" href="#" target="_blank" rel="noopener">Cek Artikel Asli ↗</a>
+                                </div>
+                                <div class="raw-origin" id="inspRawOrigin"></div>
+
+                                <div>
+                                  <div class="field-label" style="margin-bottom:5px">
+                                    <span>Foto Media Massa / Google Sesuai Berita</span>
+                                    <div style="display:flex;gap:10px">
+                                      <button type="button" class="link-btn" id="inspRefindPhotoBtn">🔍 Cari Ulang
+                                        Foto</button>
+                                      <label class="link-btn" style="cursor:pointer">
+                                        + Foto Baru
+                                        + Upload
+                                        <input type="file" id="inspPhotoUpload" accept="image/*" hidden>
+                                      </label>
+                                      <span>Foto Otomatis Sesuai Berita</span>
+                                      <div style="display:flex;gap:10px">
+                                        <button type="button" class="link-btn" id="inspRefindPhotoBtn">🔍 Cari Ulang
+                                          Foto</button>
+                                        <label class="link-btn" style="cursor:pointer">
+                                          + Upload
+                                          <input type="file" id="inspPhotoUpload" accept="image/*" hidden>
+                                        </label>
+                                      </div>
+                                    </div>
+                                    <div class="stock-strip" id="stockStrip"></div>
+                                  </div>
+                                  <div class="stock-strip" id="stockStrip"></div>
+                                </div>
+
+                                <div>
+                                  <div class="field-label" style="margin-bottom:5px">
+                                    <span>Headline Frame</span>
+                                    <span>Headline Gen-Z (Sudah Diubah dari Judul Asal)</span>
+                                    <button type="button" class="link-btn" id="inspRewriteHeadBtn">✦ Ubah Lagi</button>
+                                  </div>
+                                  <textarea id="inspHeadline" class="headline-box"
+                                    style="min-height:70px;font-size:12.5px"></textarea>
+                                  <textarea id="inspHeadline" class="headline-box"
+                                    style="min-height:68px;font-size:12.5px"></textarea>
+                                  <div>
+                                    <div class="field-label" style="margin-bottom:5px">
+                                      <span>Headline Gen-Z (Bebas Plagiasi)</span>
+                                      <button type="button" class="link-btn" id="inspRewriteHeadBtn">✦ Ubah
+                                        Lagi</button>
+                                    </div>
+                                    <textarea id="inspHeadline" class="headline-box"
+                                      style="min-height:68px;font-size:12.5px"></textarea>
+                                  </div>
+
+                                  <div>
+                                    <div class="field-label" style="margin-bottom:5px">
+                                      <span>Caption SEO Humanis</span>
+                                      <button type="button" class="link-btn" id="inspAiRewriteBtn">✦ Sempurnakan dengan
+                                        AI</button>
+                                      <button type="button" class="link-btn" id="inspAiRewriteBtn">✦ Sempurnakan via
+                                        AI</button>
+                                    </div>
+                                    <textarea id="inspCaption" class="caption-box"
+                                      style="min-height:130px;font-size:11.5px"></textarea>
+                                    <textarea id="inspCaption" class="caption-box"
+                                      style="min-height:125px;font-size:11.5px"></textarea>
+                                    <div>
+                                      <div class="field-label" style="margin-bottom:5px">
+                                        <span>Caption SEO (Rincian &amp; Kronologi)</span>
+                                        <button type="button" class="link-btn" id="inspAiRewriteBtn">✦ Sempurnakan via
+                                          AI</button>
+                                      </div>
+                                      <textarea id="inspCaption" class="caption-box"
+                                        style="min-height:125px;font-size:11.5px"></textarea>
+                                    </div>
+
+                                    <div>
+                                      <div class="field-label" style="margin-bottom:5px">
+                                        <span>Jam Tayang Terjadwal (WIB)</span>
+                                      </div>
+                                      <input type="datetime-local" id="inspScheduleTime">
+                                      <div>
+                                        <div class="field-label" style="margin-bottom:5px">
+                                          <span>Jam Tayang Terjadwal (WIB)</span>
+                                        </div>
+                                        <input type="datetime-local" id="inspScheduleTime">
+                                      </div>
+
+                                      <div class="verify-btns">
+                                        <button type="button" class="btn-ok" id="approveItemBtn">✓ Setujui &amp;
+                                          Jadwalkan</button>
+                                        <button type="button" class="btn-secondary" id="publishNowBtn"
+                                          title="Upload langsung saat ini">⚡
+                                          Tayang</button>
+                                        <button type="button" class="btn-danger" id="rejectItemBtn"
+                                          title="Tolak berita ini">✕ Tolak</button>
+                                      </div>
+                                      <div class="verify-btns">
+                                        <button type="button" class="btn-ok" id="approveItemBtn">✓ Setujui &amp;
+                                          Jadwalkan</button>
+                                        <button type="button" class="btn-secondary" id="publishNowBtn"
+                                          title="Upload langsung saat ini">⚡ Tayang</button>
+                                        <button type="button" class="btn-danger" id="rejectItemBtn"
+                                          title="Tolak berita ini">✕ Tolak</button>
+                                      </div>
+                    </section>
+          </aside>
+        </div>
+        </section>
+    </aside>
+
+    <main class="stage">
+      <div class="canvas-wrap">
+        <canvas id="previewCanvas" width="1080" height="1350"></canvas>
+      </div>
+      <div class="stage-tip">Geser foto langsung di pratinjau untuk mengatur posisi • Scroll untuk zoom</div>
+      <div class="stage-tip">Desain Postingan Tetap Biru Khas NPB • Geser foto di pratinjau &amp; scroll untuk zoom
+      </div>
+    </main>
+    <main class="stage">
+      <div class="canvas-wrap">
+        <canvas id="previewCanvas" width="1080" height="1350"></canvas>
+      </div>
+      <div class="stage-tip">Desain Postingan Tetap Biru Khas NPB • Geser foto di pratinjau &amp; scroll untuk zoom
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Verifikasi PIN Admin -->
+  <div class="modal-backdrop" id="pinModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" style="max-width:380px">
+      <h2>🔒 Verifikasi Izin Admin</h2>
+      <p class="sub">Masukkan PIN Admin Anda untuk mengizinkan penarikan berita, persetujuan jadwal, atau upload
+        otomatis ke Facebook Narasi Pemuda Bogor.</p>
+      <div class="modal-group">
+        <label for="pinInput">PIN Verifikasi Admin</label>
+        <input type="password" id="pinInput" placeholder="Masukkan PIN (default awal: 1234)"
+          autocomplete="current-password">
+        <div class="hint" id="pinHint">PIN awal localhost adalah <b>1234</b> (segera ganti di menu ⚙ Jadwal &amp; FB).
+        </div>
+        <div class="scope-row">
+          <select id="newsScopeSelect" title="Cakupan Berita">
+            <option value="all">🔥 Relatable Gen-Z &amp; Muda Nasional (Usia 15–40 Thn)</option>
+            <option value="bogor">📍 Relatable Gen-Z Lokal Bogor &amp; Jabar</option>
+          </select>
+        </div>
+        <div class="auto-bar-btns">
+          <button type="button" class="btn-primary" id="fetchNowBtn" style="padding:9px 12px;font-size:12px">
+            🔄 Tarik Berita Nasional &amp; Cari Foto Otomatis
+          </button>
+          <button type="button" class="btn-secondary" id="openAdminSettingsBtn" style="padding:9px 11px">
+            ⚙ Jadwal &amp; FB
+          </button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closePinModalBtn">Batal</button>
+        <button type="button" class="btn-primary" id="submitPinBtn">Verifikasi Izin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1: Verifikasi PIN Admin -->
+  <div class="modal-backdrop" id="pinModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" style="max-width:380px">
+      <h2>🔒 Verifikasi Izin Admin</h2>
+      <p class="sub">Masukkan PIN Admin Anda untuk mengizinkan penarikan berita, persetujuan jadwal, atau upload
+        otomatis ke Facebook Narasi Pemuda Bogor.</p>
+      <!-- Modal 2: Pengaturan Jadwal 07:00, Facebook Graph API, PIN & Bank Foto -->
+      <div class="modal-backdrop" id="adminSettingsModal" hidden>
+        <div class="modal" role="dialog" aria-modal="true">
+          <h2>⚙ Pengaturan Otomasi, Facebook &amp; PIN</h2>
+          <p class="sub">Seluruh kunci rahasia disimpan aman di file <code>.env</code> server.</p>
+
+          <div class="row-2">
+            <div class="modal-group">
+              <label for="pinInput">PIN Verifikasi Admin</label>
+              <input type="password" id="pinInput" placeholder="Masukkan PIN (default awal: 1234)"
+                autocomplete="current-password">
+              <div class="hint" id="pinHint">PIN awal localhost adalah <b>1234</b> (segera ganti di menu ⚙ Jadwal &amp;
+                FB).
+              </div>
+              <label for="cfgFetchTime">Jam Update Berita Pagi (WIB)</label>
+              <input type="time" id="cfgFetchTime" value="07:00">
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn-secondary" id="closePinModalBtn">Batal</button>
+              <button type="button" class="btn-primary" id="submitPinBtn">Verifikasi Izin</button>
+              <div class="modal-group">
+                <label for="cfgDailyTarget">Target Berita Harian (1–25)</label>
+                <input type="number" id="cfgDailyTarget" min="1" max="25" value="20">
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal 2: Pengaturan Jadwal 07:00, Facebook Graph API, PIN & Bank Foto -->
+          <div class="modal-backdrop" id="adminSettingsModal" hidden>
+            <div class="modal" role="dialog" aria-modal="true">
+              <h2>⚙ Pengaturan Otomasi, Facebook &amp; PIN</h2>
+              <p class="sub">Seluruh kunci rahasia disimpan aman di file <code>.env</code> server (tidak terekspos ke
+                publik).
+              </p>
+              <p class="sub">Seluruh kunci rahasia disimpan aman di file <code>.env</code> server.</p>
+              <div class="modal-group">
+                <label for="cfgFbPageId">Facebook Page ID (Narasi Pemuda Bogor)</label>
+                <input type="text" id="cfgFbPageId" placeholder="Contoh: 104829384756102 (kosongkan untuk Simulasi)">
+              </div>
+
+              <div class="modal-group">
+                <label for="cfgFbToken">Facebook Page Access Token (Meta Graph API)</label>
+                <input type="password" id="cfgFbToken" placeholder="EAAG... (izin pages_manage_posts)">
+                <div class="hint">Jika dikosongkan, sistem berjalan dalam <b>Mode Simulasi Aman</b> dan menyimpan PNG
+                  terjadwal di folder <code>data/scheduled-posts/</code>.</div>
+              </div>
+
+              <div class="modal-group">
+                <label for="cfgNewPin">Ganti PIN Verifikasi Admin (Opsional)</label>
+                <input type="password" id="cfgNewPin" placeholder="Minimal 4 karakter (kosongkan jika tidak diganti)">
+              </div>
+
+              <div class="modal-group" style="border-top:1px solid var(--line);padding-top:12px">
+                <label>Tambah Foto Cadangan ke Bank Foto Lokal</label>
+                <div class="row-2">
+                  <div class="modal-group">
+                    <label for="cfgFetchTime">Jam Update Berita Pagi (WIB)</label>
+                    <input type="time" id="cfgFetchTime" value="07:00">
+                  </div>
+                  <div class="modal-group">
+                    <label for="cfgDailyTarget">Target Berita Harian (1–25)</label>
+                    <input type="number" id="cfgDailyTarget" min="1" max="25" value="20">
+                  </div>
+                  <select id="stockCatSelect">
+                    <option value="kota">Kategori: Umum &amp; Nasional</option>
+                    <option value="pemuda">Kategori: Pemuda &amp; Olahraga</option>
+                    <option value="cuaca">Kategori: Cuaca &amp; Lingkungan</option>
+                    <option value="lalin">Kategori: Transportasi</option>
+                    <option value="ekonomi">Kategori: Ekonomi &amp; Kuliner</option>
+                  </select>
+                  <label class="btn-secondary" style="text-align:center;cursor:pointer">
+                    + Unggah Stok Foto
+                    <input type="file" id="uploadStockInput" accept="image/*" hidden>
+                  </label>
+                </div>
+                <div class="hint" id="stockUploadStatus">Digunakan sebagai foto cadangan apabila pencarian foto otomatis
+                  sedang offline.</div>
+              </div>
+
+              <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="closeAdminSettingsBtn">Tutup</button>
+                <button type="button" class="btn-primary" id="saveAdminSettingsBtn">Simpan Pengaturan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal 3: Pengaturan Model AI -->
+          <div class="modal-backdrop" id="aiModal" hidden>
+            <div class="modal" role="dialog" aria-modal="true">
+              <h2>✦ Pengaturan Model AI (Headline Gen-Z &amp; Caption)</h2>
+              <p class="sub">Pilih model AI yang mengubah headline menjadi gaya Gen-Z hangat serta menulis caption
+                kronologi berita.</p>
+
+              <div class="modal-group">
+                <label for="aiProviderSelect">Provider Model AI</label>
+                <select id="aiProviderSelect">
+                  <option value="auto">Otomatis (Gemini jika ada API Key, atau AI Cloud Gratis)</option>
+                  <option value="gemini">Google Gemini (gemini-2.5-flash — Direkomendasikan)</option>
+                  <option value="free">AI Cloud Instan (Gratis tanpa API Key)</option>
+                  <option value="groq">Groq / OpenAI Compatible (Llama 3.3 / GPT)</option>
+                  <option value="ollama">Ollama Lokal (Offline di PC Anda)</option>
+                </select>
+              </div>
+
+              <div id="geminiFields">
+                <div class="modal-group">
+                  <label for="cfgFbPageId">Facebook Page ID (Narasi Pemuda Bogor)</label>
+                  <input type="text" id="cfgFbPageId" placeholder="Contoh: 104829384756102 (kosongkan untuk Simulasi)">
+                  <label for="geminiKeyInput">Gemini API Key</label>
+                  <input type="password" id="geminiKeyInput"
+                    placeholder="AIzaSy... (kosongkan jika pakai AI Cloud Gratis)">
+                  <div class="hint">Dapatkan API key gratis di <a href="https://aistudio.google.com/apikey"
+                      target="_blank" rel="noopener">Google AI Studio</a>.</div>
+                </div>
+
+                <div class="modal-group">
+                  <label for="cfgFbToken">Facebook Page Access Token (Meta Graph API)</label>
+                  <input type="password" id="cfgFbToken" placeholder="EAAG... (izin pages_manage_posts)">
+                  <div class="hint">Jika dikosongkan, persetujuan berita berjalan dalam <b>Mode Simulasi Aman</b> dan
+                    menyimpan
+                    PNG terjadwal di folder <code>data/scheduled-posts/</code>.</div>
+                  <div class="hint">Jika dikosongkan, sistem berjalan dalam <b>Mode Simulasi Aman</b> dan menyimpan PNG
+                    terjadwal
+                    di folder <code>data/scheduled-posts/</code>.</div>
+                  <label for="geminiModelInput">Nama Model Gemini</label>
+                  <input type="text" id="geminiModelInput" value="gemini-2.5-flash">
+                </div>
+              </div>
+
+              <div id="openaiFields" hidden>
+                <div class="modal-group">
+                  <label for="cfgNewPin">Ganti PIN Verifikasi Admin (Opsional)</label>
+                  <input type="password" id="cfgNewPin" placeholder="Minimal 4 karakter (kosongkan jika tidak diganti)">
+                  <label for="openaiBaseInput">Base URL API</label>
+                  <input type="text" id="openaiBaseInput" value="https://api.groq.com/openai/v1">
+                </div>
+
+                <div class="modal-group" style="border-top:1px solid var(--line);padding-top:12px">
+                  <label>Tambah Foto Orisinal ke Bank Foto Lokal Bogor</label>
+                  <label>Tambah Foto Cadangan ke Bank Foto Lokal</label>
+                  <div class="row-2">
+                    <select id="stockCatSelect">
+                      <option value="kota">Kategori: Kota &amp; Pemerintahan</option>
+                      <option value="cuaca">Kategori: Cuaca &amp; Sungai</option>
+                      <option value="lalin">Kategori: Lalu Lintas &amp; Jalan</option>
+                      <option value="ekonomi">Kategori: Ekonomi &amp; Pasar</option>
+                      <option value="pemuda">Kategori: Pemuda &amp; Kampus</option>
+                      <option value="peristiwa">Kategori: Peristiwa</option>
+                      <option value="kota">Kategori: Umum &amp; Nasional</option>
+                      <option value="pemuda">Kategori: Pemuda &amp; Olahraga</option>
+                      <option value="cuaca">Kategori: Cuaca &amp; Lingkungan</option>
+                      <option value="lalin">Kategori: Transportasi</option>
+                      <option value="ekonomi">Kategori: Ekonomi &amp; Kuliner</option>
+                    </select>
+                    <label class="btn-secondary" style="text-align:center;cursor:pointer">
+                      + Unggah Stok Foto
+                      <input type="file" id="uploadStockInput" accept="image/*" hidden>
+                    </label>
+                  </div>
+                  <div class="hint" id="stockUploadStatus">Foto milik tim sendiri menjamin akun 100% aman dari klaim hak
+                    cipta
+                    &amp; siap monetisasi Meta.</div>
+                  <div class="hint" id="stockUploadStatus">Digunakan sebagai foto cadangan apabila pencarian foto
+                    otomatis sedang
+                    offline.</div>
+                  <div class="modal-group">
+                    <label for="openaiKeyInput">API Key (Groq / OpenAI)</label>
+                    <input type="password" id="openaiKeyInput" placeholder="gsk_... atau sk-...">
+                  </div>
+
+                  <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="closeAdminSettingsBtn">Tutup</button>
+                    <button type="button" class="btn-primary" id="saveAdminSettingsBtn">Simpan Pengaturan</button>
+                    <div class="modal-group">
+                      <label for="openaiModelInput">Nama Model</label>
+                      <input type="text" id="openaiModelInput" value="llama-3.3-70b-versatile">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Modal 3: Pengaturan Model AI -->
+                <div class="modal-backdrop" id="aiModal" hidden>
+                  <div class="modal" role="dialog" aria-modal="true">
+                    <h2>✦ Pengaturan Model AI Caption SEO</h2>
+                    <p class="sub">Pilih model AI untuk menulis caption SEO humanis &amp; kritis sesuai headline.</p>
+                    <h2>✦ Pengaturan Model AI (Headline Gen-Z &amp; Caption)</h2>
+                    <p class="sub">Pilih model AI yang mengubah headline menjadi gaya Gen-Z hangat serta menulis caption
+                      SEO humanis.
+                    </p>
+
+                    <div id="ollamaFields" hidden>
+                      <div class="modal-group">
+                        <label for="aiProviderSelect">Provider Model AI</label>
+                        <select id="aiProviderSelect">
+                          <option value="auto">Otomatis (Gemini jika ada API Key, atau AI Cloud Gratis)</option>
+                          <option value="gemini">Google Gemini (gemini-2.5-flash — Direkomendasikan)</option>
+                          <option value="free">AI Cloud Instan (Gratis tanpa API Key)</option>
+                          <option value="groq">Groq / OpenAI Compatible (Llama 3.3 / GPT)</option>
+                          <option value="ollama">Ollama Lokal (Offline di PC Anda)</option>
+                        </select>
+                        <label for="ollamaBaseInput">URL Ollama Lokal</label>
+                        <input type="text" id="ollamaBaseInput" value="http://127.0.0.1:11434">
+                      </div>
+
+                      <div id="geminiFields">
+                        <div class="modal-group">
+                          <label for="geminiKeyInput">Gemini API Key</label>
+                          <input type="password" id="geminiKeyInput"
+                            placeholder="AIzaSy... (kosongkan jika pakai AI Cloud Gratis)">
+                          <div class="hint">Dapatkan API key gratis di <a href="https://aistudio.google.com/apikey"
+                              target="_blank" rel="noopener">Google AI Studio</a>.</div>
+                        </div>
+                        <div class="modal-group">
+                          <label for="geminiModelInput">Nama Model Gemini</label>
+                          <input type="text" id="geminiModelInput" value="gemini-2.5-flash">
+                        </div>
+                        <div class="modal-group">
+                          <label for="ollamaModelInput">Model Ollama</label>
+                          <input type="text" id="ollamaModelInput" value="llama3.2">
+                        </div>
+                      </div>
+
+                      <div id="openaiFields" hidden>
+                        <div class="modal-group">
+                          <label for="openaiBaseInput">Base URL API</label>
+                          <input type="text" id="openaiBaseInput" value="https://api.groq.com/openai/v1">
+                        </div>
+                        <div class="modal-group">
+                          <label for="openaiKeyInput">API Key (Groq / OpenAI)</label>
+                          <input type="password" id="openaiKeyInput" placeholder="gsk_... atau sk-...">
+                        </div>
+                        <div class="modal-group">
+                          <label for="openaiModelInput">Nama Model</label>
+                          <input type="text" id="openaiModelInput" value="llama-3.3-70b-versatile">
+                        </div>
+                      </div>
+
+                      <div id="ollamaFields" hidden>
+                        <div class="modal-group">
+                          <label for="ollamaBaseInput">URL Ollama Lokal</label>
+                          <input type="text" id="ollamaBaseInput" value="http://127.0.0.1:11434">
+                        </div>
+                        <div class="modal-group">
+                          <label for="ollamaModelInput">Model Ollama</label>
+                          <input type="text" id="ollamaModelInput" value="llama3.2">
+                        </div>
+                      </div>
+
+                      <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="closeAiModalBtn">Batal</button>
+                        <button type="button" class="btn-primary" id="saveAiModalBtn">Simpan &amp; Terapkan</button>
+                      </div>
+                      <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="closeAiModalBtn">Batal</button>
+                        <button type="button" class="btn-primary" id="saveAiModalBtn">Simpan &amp; Terapkan</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <script src="assets/logo.js"></script>
+                  <script src="templates/berita-kilat.js"></script>
+                  <script src="templates/ai-persona.js"></script>
+                  <script src="templates/seo-caption.js"></script>
+                  <script>
+                    (function () {
+                      const $ = (id) => document.getElementById(id);
+                      const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+
+                      const canvas = $('previewCanvas');
+                      const photoInput = $('photoInput');
+                      const headlineInput = $('headlineInput');
+                      const captionOutput = $('captionOutput');
+                      const copyCaptionBtn = $('copyCaptionBtn');
+                      const dropzone = $('dropzone');
+                      const dzTitle = $('dzTitle');
+                      const resetBtn = $('resetPhoto');
+                      const regenBtn = $('regenCaptionBtn');
+                      const topicBadge = $('topicBadge');
+
+                      let activeMode = 'manual'; // 'manual' | 'auto'
+                      let activeMode = 'manual';
+                      let adminToken = sessionStorage.getItem('npb_admin_token') || '';
+                      let adminVerified = false;
+                      let pendingPinCallback = null;
+
+                      let captionEditedManually = false;
+                      let debounceTimer = null;
+                      let activeController = null;
+
+                      // State Manual vs Otomasi
+                      const manualState = {
+                        photo: null,
+                        photoCandidates: [],
+                        headline: '',
+                        zoom: 1,
+                        panX: 0,
+                        panY: 0,
+                      };
+
+                      const queueState = {
+                        items: [],
+                        stockPhotos: [],
+                        filter: 'pending_review',
+                        selectedId: null,
+                        activePhotoImg: null,
+                        zoom: 1,
+                        panX: 0,
+                        panY: 0,
+                        autoFetchTime: '07:00',
+                        dailyTarget: 20,
+                        fbConnected: false,
+                      };
+
+                      const assets = { fullWhite: null };
+
+                      const params = new URLSearchParams(location.search);
+                      if (params.get('headline')) {
+                        headlineInput.value = params.get('headline');
+                        manualState.headline = headlineInput.value;
+                      }
+
+                      if (window.NPB_ASSETS) {
+                        $('brandThumb').src = window.NPB_ASSETS.badge;
+                        const logoImg = new Image();
+                        logoImg.onload = () => {
+                          assets.fullWhite = logoImg;
+                          renderCanvas();
+                        };
+                        logoImg.src = window.NPB_ASSETS.fullWhite;
+                      }
+
+                      function getActiveCanvasState() {
+                        if (activeMode === 'auto') {
+                          const sel = queueState.items.find((it) => it.id === queueState.selectedId);
+                          return {
+                            photo: queueState.activePhotoImg,
+                            headline: sel ? sel.headline : 'Pilih Berita di Antrean Kiri untuk Pratinjau',
+                            headline: sel ? sel.headline : 'PILIH BERITA DI ANTREAN KIRI UNTUK *PRATINJAU FRAME*',
+                            zoom: queueState.zoom,
+                            panX: queueState.panX,
+                            panY: queueState.panY,
+                          };
+                        }
+                        return manualState;
+                      }
+
+                      function renderCanvas() {
+                        const st = getActiveCanvasState();
+                        window.BeritaKilat.render(canvas, st, assets, 'bogor-kilat');
+                        if (activeMode === 'manual') {
+                          resetBtn.hidden = !manualState.photo || (manualState.zoom === 1 && manualState.panX === 0 && manualState.panY === 0);
+                        }
+                      }
+
+                      // Switch Tab Manual <-> Otomasi 07:00
+                      function setMode(mode) {
+                        activeMode = mode;
+                        $('tabManualBtn').classList.toggle('active', mode === 'manual');
+                        $('tabAutoBtn').classList.toggle('active', mode === 'auto');
+                        $('manualPane').hidden = mode !== 'manual';
+                        $('autoPane').hidden = mode !== 'auto';
+                        if (mode === 'auto' && isHttp) {
+                          refreshQueue();
+                        }
+                        if (mode === 'auto' && isHttp) refreshQueue();
+                        renderCanvas();
+                      }
+
+                      $('tabManualBtn').addEventListener('click', () => setMode('manual'));
+                      $('tabAutoBtn').addEventListener('click', () => setMode('auto'));
+                      if (params.get('tab') === 'auto') setMode('auto');
+
+                      function showToast(msg, isErr = false) {
+                        const el = $('autoToast');
+                        el.textContent = msg;
+                        el.className = isErr ? 'toast err' : 'toast';
+                        el.hidden = false;
+                        clearTimeout(showToast._t);
+                        showToast._t = setTimeout(() => (el.hidden = true), 4500);
+                      }
+
+                      function loadImageUrl(url) {
+                        return new Promise((resolve) => {
+                          if (!url) return resolve(null);
+                          const im = new Image();
+                          im.crossOrigin = 'anonymous';
+                          im.onload = () => resolve(im);
+                          im.onerror = () => resolve(null);
+                          im.src = url;
+                        });
+                      }
+
+                      // ======================== GERBANG VERIFIKASI PIN ADMIN ========================
+                      function updateAdminBadgeUI() {
+                        const btn = $('adminLockBtn');
+                        if (adminVerified) {
+                          btn.textContent = '🔓 Terverifikasi';
+                          btn.textContent = '🔓 Verified';
+                          btn.classList.add('verified');
+                        } else {
+                          btn.textContent = '🔒 Verifikasi';
+                          btn.textContent = '🔒 PIN';
+                          btn.classList.remove('verified');
+                        }
+                      }
+
+                      async function checkAuthStatus() {
+                        if (!isHttp) return;
+                        try {
+                          const resp = await fetch('/api/auth/status', {
+                            headers: { 'X-Admin-Token': adminToken },
+                          });
+                          const resp = await fetch('/api/auth/status', { headers: { 'X-Admin-Token': adminToken } });
+                          const data = await resp.json();
+                          adminVerified = Boolean(data.verified);
+                          queueState.fbConnected = Boolean(data.fbConnected);
+                          queueState.autoFetchTime = data.autoFetchTime || '07:00';
+                          queueState.dailyTarget = data.dailyTarget || 20;
+                          $('pinHint').innerHTML = data.isDefaultPin
+                            ? 'PIN awal localhost adalah <b>1234</b> (bisa diganti di menu ⚙ Jadwal &amp; FB).'
+                            : 'Masukkan PIN Admin kustom yang sudah Anda atur.';
+        : 'Masukkan PIN Admin yang sudah Anda atur.';
+                          updateAdminBadgeUI();
+                          updateAutoHeaderUI();
+                        } catch { }
+                      }
+
+                      function ensureAdminVerified(onSuccess) {
+                        if (!isHttp) {
+                          showToast('Jalankan melalui jalankan-localhost.bat / node server.js untuk memakai fitur server otomasi.', true);
+                          showToast('Jalankan melalui jalankan-localhost.bat / node server.js untuk memakai fitur otomasi.', true);
+                          return;
+                        }
+                        if (adminVerified && adminToken) {
+                          onSuccess();
+                          return;
+                        }
+                        pendingPinCallback = onSuccess;
+                        $('pinInput').value = '';
+                        $('pinModal').hidden = false;
+                        setTimeout(() => $('pinInput').focus(), 60);
+                      }
+
+                      $('adminLockBtn').addEventListener('click', () => {
+                        if (adminVerified) {
+                          adminToken = '';
+                          adminVerified = false;
+                          sessionStorage.removeItem('npb_admin_token');
+                          updateAdminBadgeUI();
+                          showToast('Sesi verifikasi Admin dikunci kembali.');
+                        } else {
+                          ensureAdminVerified(() => showToast('Verifikasi Admin aktif. Anda memiliki kontrol penuh persetujuan upload.'));
+                          ensureAdminVerified(() => showToast('Verifikasi Admin aktif.'));
+                        }
+                      });
+
+                      $('closePinModalBtn').addEventListener('click', () => {
+                        $('pinModal').hidden = true;
+                        pendingPinCallback = null;
+                      });
+
+                      async function submitPinVerification() {
+                        const pin = $('pinInput').value.trim();
+                        if (!pin) return;
+                        try {
+                          const resp = await fetch('/api/auth/verify', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ pin }),
+                          });
+                          const data = await resp.json();
+                          if (!resp.ok || !data.ok) {
+                            $('pinHint').innerHTML = `<b style="color:#fca5a5">${data.error || 'PIN salah'}</b>`;
+                            $('pinHint').innerHTML = `<b style="color:#dc2626">${data.error || 'PIN salah'}</b>`;
+                            return;
+                          }
+                          adminToken = data.token;
+                          adminVerified = true;
+                          sessionStorage.setItem('npb_admin_token', adminToken);
+                          updateAdminBadgeUI();
+                          $('pinModal').hidden = true;
+                          const cb = pendingPinCallback;
+                          pendingPinCallback = null;
+                          if (cb) cb();
+                        } catch (err) {
+                        } catch {
+                          $('pinHint').textContent = 'Gagal menghubungi server localhost.';
+                        }
+                      }
+
+                      $('submitPinBtn').addEventListener('click', submitPinVerification);
+                      $('pinInput').addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') submitPinVerification();
+                      });
+
+                      // ======================== STUDIO MANUAL: CARI FOTO & UBAH GAYA GEN-Z ========================
+                      $('manualAutoPhotoBtn').addEventListener('click', async () => {
+                        if (!isHttp) {
+                          alert('Jalankan aplikasi lewat jalankan-localhost.bat (http://localhost:3000) agar pencari foto otomatis aktif.');
+                          return;
+                        }
+                        const q = manualState.headline.trim();
+                        if (!q) {
+                          headlineInput.focus();
+                          return;
+                        }
+                        const btn = $('manualAutoPhotoBtn');
+                        const old = btn.textContent;
+                        btn.textContent = '⏳ Mencari foto...';
+                        try {
+                          const resp = await fetch(`/api/photo-search?q=${encodeURIComponent(q)}`);
+                          const data = await resp.json();
+                          if (data.ok && data.candidates && data.candidates.length) {
+                            manualState.photoCandidates = data.candidates;
+                            const strip = $('manualPhotoStrip');
+                            strip.innerHTML = '';
+                            strip.hidden = false;
+                            data.candidates.forEach((url, i) => {
+                              const im = document.createElement('img');
+                              im.src = url;
+                              im.className = 'stock-thumb' + (i === 0 ? ' active' : '');
+                              im.addEventListener('click', async () => {
+                                strip.querySelectorAll('.stock-thumb').forEach((t) => t.classList.remove('active'));
+                                im.classList.add('active');
+                                const loaded = await loadImageUrl(url);
+                                if (loaded) {
+                                  manualState.photo = loaded;
+                                  manualState.zoom = 1;
+                                  manualState.panX = 0;
+                                  manualState.panY = 0;
+                                  dzTitle.textContent = 'Foto otomatis sesuai headline aktif';
+                                  renderCanvas();
+                                }
+                              });
+                              strip.appendChild(im);
+                            });
+                            const firstImg = await loadImageUrl(data.candidates[0]);
+                            if (firstImg) {
+                              manualState.photo = firstImg;
+                              manualState.zoom = 1;
+                              manualState.panX = 0;
+                              manualState.panY = 0;
+                              dzTitle.textContent = 'Foto otomatis sesuai headline aktif';
+                              renderCanvas();
+                            }
+                          }
+                        } finally {
+                          btn.textContent = old;
+                        }
+                      });
+
+                      $('manualGenZBtn').addEventListener('click', async () => {
+                        const raw = headlineInput.value.trim();
+                        if (!raw || !isHttp) return;
+                        const btn = $('manualGenZBtn');
+                        const old = btn.textContent;
+                        btn.textContent = '✦ Mengubah gaya...';
+                        try {
+                          const resp = await fetch('/api/rewrite-headline', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ headline: raw }),
+                          });
+                          const data = await resp.json();
+                          if (data.ok && data.headline) {
+                            headlineInput.value = data.headline;
+                            manualState.headline = data.headline;
+                            renderCanvas();
+                            scheduleAICaption();
+                          }
+                        } finally {
+                          btn.textContent = old;
+                        }
+                      });
+
+                      // ======================== ANTREAN OTOMASI & VERIFIKASI ========================
+                      function updateAutoHeaderUI() {
+                        $('scheduleInfoLabel').innerHTML = `⏰ Update Pagi: <b>${queueState.autoFetchTime} WIB</b> (${queueState.dailyTarget}/hari)`;
+                        $('scheduleInfoLabel').innerHTML = `⏰ Update Pagi: <b>${queueState.autoFetchTime} WIB</b> (${queueState.dailyTarget} berita/hari)`;
+                        const fbEl = $('fbStatusBadge');
+                        if (queueState.fbConnected) {
+                          fbEl.className = 'dot-status live';
+                          fbEl.innerHTML = '<i></i><span>FB Page Terhubung</span>';
+                        } else {
+                          fbEl.className = 'dot-status';
+                          fbEl.innerHTML = '<i></i><span>Mode Simulasi Lokal</span>';
+                        }
+                      }
+
+                      function toLocalDatetimeValue(isoStr) {
+                        if (!isoStr) return '';
+                        const d = new Date(isoStr);
+                        if (Number.isNaN(d.getTime())) return '';
+                        const pad = (n) => String(n).padStart(2, '0');
+                        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+                      }
+
+                      function formatHourWib(isoStr) {
+                        if (!isoStr) return '-';
+                        const d = new Date(isoStr);
+                        return d.toLocaleString('id-ID', {
+                          day: '2-digit',
+                          month: 'short',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        });
+                      }
+
+                      function loadImageUrl(url) {
+                        return new Promise((resolve) => {
+                          if (!url) return resolve(null);
+                          const im = new Image();
+                          im.crossOrigin = 'anonymous';
+                          im.onload = () => resolve(im);
+                          im.onerror = () => resolve(null);
+                          im.src = url;
+                        });
+                      }
+
+                      function renderStockStrip(selectedUrl) {
+                        function renderStockStrip(item) {
+                          const strip = $('stockStrip');
+                          strip.innerHTML = '';
+                          const urls = [];
+                          const seen = new Set();
+
+                          // Tampilkan foto hasil pencarian otomatis berita ini paling depan!
+                          if (item && Array.isArray(item.photoCandidates)) {
+                            item.photoCandidates.forEach((u) => {
+                              if (u && !seen.has(u)) {
+                                seen.add(u);
+                                urls.push({ url: u, title: 'Foto otomatis sesuai berita' });
+                              }
+                            });
+                          }
+                          if (item && item.photoUrl && !seen.has(item.photoUrl)) {
+                            seen.add(item.photoUrl);
+                            urls.unshift({ url: item.photoUrl, title: 'Foto terpilih' });
+                          }
+                          queueState.stockPhotos.forEach((sp) => {
+                            if (!seen.has(sp.url)) {
+                              seen.add(sp.url);
+                              urls.push({ url: sp.url, title: `Stok Lokal: ${sp.filename}` });
+                            }
+                          });
+
+                          urls.forEach((entry) => {
+                            const im = document.createElement('img');
+                            im.src = sp.url;
+                            im.title = `${sp.category}: ${sp.filename}`;
+                            im.className = 'stock-thumb' + (sp.url === selectedUrl ? ' active' : '');
+                            im.addEventListener('click', () => selectPhotoForActiveQueueItem(sp.url));
+                            im.src = entry.url;
+                            im.title = entry.title;
+                            im.className = 'stock-thumb' + (item && entry.url === item.photoUrl ? ' active' : '');
+                            im.addEventListener('click', () => selectPhotoForActiveQueueItem(entry.url));
+                            strip.appendChild(im);
+                          });
+                        }
+
+                        async function selectQueueItem(id) {
+                          queueState.selectedId = id;
+                          queueState.zoom = 1;
+                          queueState.panX = 0;
+                          queueState.panY = 0;
+                          renderQueueList();
+
+                          const item = queueState.items.find((it) => it.id === id);
+                          const insp = $('itemInspector');
+                          if (!item) {
+                            insp.hidden = true;
+                            queueState.activePhotoImg = null;
+                            renderCanvas();
+                            return;
+                          }
+
+                          insp.hidden = false;
+                          $('inspSourceName').textContent = `Rujukan: ${item.sourceName || 'Media'}${item.trusted ? ' ✓' : ''}`;
+                          $('inspSourceName').textContent = `Sumber Fakta: ${item.sourceName || 'Media Nasional'}${item.trusted ? ' ✓' : ''}`;
+                          $('inspSourceLink').href = item.sourceLink || '#';
+                          $('inspRawOrigin').textContent = item.rawTitle ? `Judul asal: "${item.rawTitle}"` : '';
+                          $('inspHeadline').value = item.headline || '';
+                          $('inspCaption').value = item.caption || '';
+                          $('inspScheduleTime').value = toLocalDatetimeValue(item.scheduledFor);
+                          renderStockStrip(item.photoUrl);
+                          renderStockStrip(item);
+
+                          queueState.activePhotoImg = await loadImageUrl(item.photoUrl);
+                          renderCanvas();
+                        }
+
+                        // Muat foto utama; jika URL pertama gagal/terblokir, otomatis coba kandidat foto berikutnya sampai dapat yang jernih!
+                        let loadedImg = await loadImageUrl(item.photoUrl);
+                        if (!loadedImg && Array.isArray(item.photoCandidates)) {
+                          for (const candUrl of item.photoCandidates) {
+                            if (candUrl === item.photoUrl) continue;
+                            loadedImg = await loadImageUrl(candUrl);
+                            if (loadedImg) {
+                              item.photoUrl = candUrl;
+                              renderStockStrip(item);
+                              break;
+                            }
+                          }
+                        }
+                        queueState.activePhotoImg = loadedImg;
+                        renderCanvas();
+                      }
+
+                      $('inspRefindPhotoBtn').addEventListener('click', async () => {
+                        const item = queueState.items.find((it) => it.id === queueState.selectedId);
+                        if (!item || !isHttp) return;
+                        const btn = $('inspRefindPhotoBtn');
+                        const old = btn.textContent;
+                        btn.textContent = '⏳ Mencari...';
+                        try {
+                          const resp = await fetch(
+                            `/api/photo-search?q=${encodeURIComponent(item.headline)}&raw=${encodeURIComponent(item.rawTitle || '')}`
+                          );
+                          const data = await resp.json();
+                          if (data.ok && data.candidates && data.candidates.length) {
+                            item.photoCandidates = data.candidates;
+                            await selectPhotoForActiveQueueItem(data.candidates[0]);
+                          }
+                        } finally {
+                          btn.textContent = old;
+                        }
+                      });
+
+                      $('inspRewriteHeadBtn').addEventListener('click', async () => {
+                        const item = queueState.items.find((it) => it.id === queueState.selectedId);
+                        if (!item || !isHttp) return;
+                        const btn = $('inspRewriteHeadBtn');
+                        const old = btn.textContent;
+                        btn.textContent = '✦ Mengubah...';
+                        try {
+                          const resp = await fetch('/api/rewrite-headline', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ headline: item.rawTitle || item.headline }),
+                          });
+                          const data = await resp.json();
+                          if (data.ok && data.headline) {
+                            item.headline = data.headline;
+                            $('inspHeadline').value = data.headline;
+                            renderCanvas();
+                            renderQueueList();
+                          }
+                        } finally {
+                          btn.textContent = old;
+                        }
+                      });
+
+                      function getFilteredQueueItems() {
+                        if (queueState.filter === 'approved') {
+                          return queueState.items.filter((it) => it.status === 'scheduled' || it.status === 'published');
+                        }
+                        return queueState.items.filter((it) => it.status === queueState.filter);
+                      }
+
+                      function renderQueueList() {
+                        const pendingCount = queueState.items.filter((it) => it.status === 'pending_review').length;
+                        const approvedCount = queueState.items.filter((it) => it.status === 'scheduled' || it.status === 'published').length;
+                        const rejectedCount = queueState.items.filter((it) => it.status === 'rejected').length;
+
+                        $('pendingBadge').textContent = String(pendingCount);
+                        $('fltPending').textContent = `Menunggu (${pendingCount})`;
+                        $('fltApproved').textContent = `Terjadwal (${approvedCount})`;
+                        $('fltRejected').textContent = `Ditolak (${rejectedCount})`;
+
+                        $('batchApproveWrap').hidden = !(queueState.filter === 'pending_review' && pendingCount > 1);
+                        $('approveAllBtn').textContent = `✓ Verifikasi & Jadwalkan Semua (${pendingCount} Berita)`;
+
+                        const listEl = $('queueList');
+                        const filtered = getFilteredQueueItems();
+                        listEl.innerHTML = '';
+
+                        if (!filtered.length) {
+                          const empty = document.createElement('div');
+                          empty.className = 'q-empty';
+                          empty.innerHTML =
+                            queueState.filter === 'pending_review'
+                              ? 'Belum ada draft menunggu verifikasi.<br>Klik <b>🔄 Tarik Berita Bogor Aktual Sekarang</b> di atas (atau tunggu penarikan otomatis pukul 07:00 WIB).'
+                              : 'Belum ada berita pada kategori ini.';
+          ?'Belum ada draft menunggu verifikasi.<br>Klik <b>🔄 Tarik Berita Nasional &amp; Cari Foto Otomatis</b> di atas (atau tunggu update otomatis pukul 07:00 WIB).'
+          : 'Belum ada berita pada tab ini.';
+                          listEl.appendChild(empty);
+                          return;
+                        }
+
+                        const statusLabel = {
+                          pending_review: 'Menunggu Izin',
+                          scheduled: 'Terjadwal',
+                          published: 'Tayang',
+                          rejected: 'Ditolak',
+                        };
+
+                        filtered.forEach((it) => {
+                          const card = document.createElement('div');
+                          card.className = 'q-card' + (it.id === queueState.selectedId ? ' selected' : '');
+                          card.innerHTML = `
+        <div class="q-meta">
+          <span>📅 ${formatHourWib(it.scheduledFor)} • ${it.topic || 'Bogor'}</span>
+          <span>📅 ${formatHourWib(it.scheduledFor)} • ${it.topic || 'Nasional'}</span>
+          <span class="q-badge ${it.status}">${statusLabel[it.status] || it.status}</span>
+        </div>
+        <div class="q-title">${(it.headline || '').replace(/\*/g, '')}</div>
+      `;
+                          card.addEventListener('click', () => selectQueueItem(it.id));
+                          listEl.appendChild(card);
+                        });
+                      }
+
+                      document.querySelectorAll('.pill-btn').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                          document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+                          btn.classList.add('active');
+                          queueState.filter = btn.dataset.filter;
+                          const filtered = getFilteredQueueItems();
+                          renderQueueList();
+                          selectQueueItem(filtered[0] ? filtered[0].id : null);
+                        });
+                      });
+
+                      async function refreshQueue() {
+                        if (!isHttp) return;
+                        try {
+                          const resp = await fetch('/api/news/queue');
+                          const data = await resp.json();
+                          if (!data.ok) return;
+                          queueState.items = data.items || [];
+                          queueState.stockPhotos = data.stockPhotos || [];
+                          queueState.autoFetchTime = data.autoFetchTime || '07:00';
+                          queueState.dailyTarget = data.dailyTarget || 20;
+                          queueState.fbConnected = Boolean(data.fbConnected);
+                          updateAutoHeaderUI();
+                          renderQueueList();
+
+                          const filtered = getFilteredQueueItems();
+                          if (!queueState.selectedId || !filtered.some((it) => it.id === queueState.selectedId)) {
+                            await selectQueueItem(filtered[0] ? filtered[0].id : null);
+                          } else {
+                            await selectQueueItem(queueState.selectedId);
+                          }
+                        } catch { }
+                      }
+
+                      $('fetchNowBtn').addEventListener('click', () => {
+                        ensureAdminVerified(async () => {
+                          const btn = $('fetchNowBtn');
+                          const old = btn.textContent;
+                          btn.disabled = true;
+                          btn.textContent = '⏳ Menarik berita Bogor terpercaya...';
+                          btn.textContent = '⏳ Menarik berita, ubah headline Gen-Z & cari foto...';
+                          try {
+                            const resp = await fetch('/api/news/fetch-now', {
+                              method: 'POST',
+                              headers: {
+                                'Content-Type': 'application/json',
+                                'X-Admin-Token': adminToken,
+                              },
+                              body: JSON.stringify({ count: queueState.dailyTarget }),
+                              body: JSON.stringify({
+                                count: queueState.dailyTarget,
+                                scope: $('newsScopeSelect').value,
+                              }),
+                            });
+                            const data = await resp.json();
+                            if (resp.status === 401) {
+                              adminVerified = false;
+                              updateAdminBadgeUI();
+                              throw new Error('Sesi PIN berakhir, silakan klik lagi untuk verifikasi.');
+                            }
+                            if (!resp.ok || !data.ok) throw new Error(data.error || 'Gagal menarik berita');
+
+                            queueState.items = data.items || [];
+                            queueState.stockPhotos = data.stockPhotos || queueState.stockPhotos;
+                            showToast(`Berhasil menarik ${data.fetchedCount} berita aktual Bogor ke Antrean Verifikasi.`);
+                            showToast(`Berhasil menyiapkan ${data.fetchedCount} berita nasional bergaya Gen-Z beserta foto otomatisnya!`);
+                            queueState.filter = 'pending_review';
+                            document.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'pending_review'));
+                            renderQueueList();
+                            const first = getFilteredQueueItems()[0];
+                            if (first) await selectQueueItem(first.id);
+                          } catch (err) {
+                            showToast(err.message, true);
+                          } finally {
+                            btn.disabled = false;
+                            btn.textContent = old;
+                          }
+                        });
+                      });
+
+                      // Live edit pada inspector berita terpilih
+                      $('inspHeadline').addEventListener('input', () => {
+                        const item = queueState.items.find((it) => it.id === queueState.selectedId);
+                        if (!item) return;
+                        item.headline = $('inspHeadline').value;
+                        renderCanvas();
+                        renderQueueList();
+                      });
+
+                      $('inspCaption').addEventListener('input', () => {
+                        const item = queueState.items.find((it) => it.id === queueState.selectedId);
+                        if (!item) return;
+                        item.caption = $('inspCaption').value;
+                      });
+
+                      $('inspScheduleTime').addEventListener('change', () => {
+                        const item = queueState.items.find((it) => it.id === queueState.selectedId);
+                        if (!item || !$('inspScheduleTime').value) return;
+                        item.scheduledFor = new Date($('inspScheduleTime').value).toISOString();
+                        renderQueueList();
+                      });
+
+                      $('inspAiRewriteBtn').addEventListener('click', async () => {
+                        const item = queueState.items.find((it) => it.id === queueState.selectedId);
+                        if (!item) return;
+                        const btn = $('inspAiRewriteBtn');
+                        const old = btn.textContent;
+                        btn.textContent = '✦ AI sedang menulis...';
+                        try {
+                          const res = await window.BeritaKilatSEO.generateWithAI(item.headline, {
+                            bypassCache: true,
+                            context: item.articleExcerpt || item.rawTitle || '',
+                          });
+                          if (res.caption) {
+                            item.caption = res.caption;
+                            if (res.topic) item.topic = res.topic;
+                            $('inspCaption').value = res.caption;
+                            renderQueueList();
+                          }
+                        } finally {
+                          btn.textContent = old;
+                        }
+                      });
+
+                      $('inspAiRewriteBtn').addEventListener('click', async () => {
+                        const item = queueState.items.find((it) => it.id === queueState.selectedId);
+                        if (!item) return;
+                        const btn = $('inspAiRewriteBtn');
+                        const old = btn.textContent;
+                        btn.textContent = '✦ AI sedang menulis...';
+                        try {
+                          const res = await window.BeritaKilatSEO.generateWithAI(item.headline, { bypassCache: true });
+                          if (res.caption) {
+                            item.caption = res.caption;
+                            if (res.topic) item.topic = res.topic;
+                            $('inspCaption').value = res.caption;
+                            renderQueueList();
+                          }
+                        } finally {
+                          btn.textContent = old;
+                        }
+                      });
+
+                      // Render PNG offscreen untuk item antrean mana pun (dipakai saat Approve satuan maupun Batch Approve)
+                      async function renderQueueItemToPngDataUrl(item) {
+                        const off = document.createElement('canvas');
+                        off.width = 1080;
+                        off.height = 1350;
+                        const photoImg =
+                          item.id === queueState.selectedId && queueState.activePhotoImg
+                            ? queueState.activePhotoImg
+                            : await loadImageUrl(item.photoUrl);
+
+                        window.BeritaKilat.render(
+                          off,
+                          {
+                            photo: photoImg,
+                            headline: item.headline,
+                            zoom: item.id === queueState.selectedId ? queueState.zoom : 1,
+                            panX: item.id === queueState.selectedId ? queueState.panX : 0,
+                            panY: item.id === queueState.selectedId ? queueState.panY : 0,
+                          },
+                          assets,
+                          'bogor-kilat'
+                        );
+                        return off.toDataURL('image/png');
+                      }
+
+                      async function approveItem(item, publishNow = false) {
+                        const pngDataUrl = await renderQueueItemToPngDataUrl(item);
+                        const resp = await fetch('/api/news/approve', {
+                          method: 'POST',
+                          headers: {
+                            'Content-Type': 'application/json',
+                            'X-Admin-Token': adminToken,
+                          },
+                          body: JSON.stringify({
+                            id: item.id,
+                            headline: item.headline,
+                            caption: item.caption,
+                            scheduledFor: item.scheduledFor,
+                            publishNow,
+                            renderedPngDataUrl: pngDataUrl,
+                          }),
+                        });
+                        const data = await resp.json();
+                        if (resp.status === 401) {
+                          adminVerified = false;
+                          updateAdminBadgeUI();
+                          throw new Error('Verifikasi PIN diperlukan ulang.');
+                        }
+                        if (!resp.ok || !data.ok) throw new Error(data.error || 'Gagal menyetujui berita');
+                        const idx = queueState.items.findIndex((x) => x.id === item.id);
+                        if (idx !== -1) queueState.items[idx] = data.item;
+                        return data;
+                      }
+
+                      $('approveItemBtn').addEventListener('click', () => {
+                        const item = queueState.items.find((it) => it.id === queueState.selectedId);
+                        if (!item) return;
+                        ensureAdminVerified(async () => {
+                          const btn = $('approveItemBtn');
+                          btn.disabled = true;
+                          try {
+                            const res = await approveItem(item, false);
+                            showToast(res.message);
+                            renderQueueList();
+                            const next = getFilteredQueueItems()[0];
+                            await selectQueueItem(next ? next.id : null);
+                          } catch (err) {
+                            showToast(err.message, true);
+                          } finally {
+                            btn.disabled = false;
+                          }
+                        });
+                      });
+
+                      $('publishNowBtn').addEventListener('click', () => {
+                        const item = queueState.items.find((it) => it.id === queueState.selectedId);
+                        if (!item) return;
+                        ensureAdminVerified(async () => {
+                          const btn = $('publishNowBtn');
+                          btn.disabled = true;
+                          try {
+                            const res = await approveItem(item, true);
+                            showToast(res.message);
+                            renderQueueList();
+                            const next = getFilteredQueueItems()[0];
+                            await selectQueueItem(next ? next.id : null);
+                          } catch (err) {
+                            showToast(err.message, true);
+                          } finally {
+                            btn.disabled = false;
+                          }
+                        });
+                      });
+
+                      $('rejectItemBtn').addEventListener('click', () => {
+                        const item = queueState.items.find((it) => it.id === queueState.selectedId);
+                        if (!item) return;
+                        ensureAdminVerified(async () => {
+                          try {
+                            const resp = await fetch('/api/news/item', {
+                              method: 'PATCH',
+                              headers: { 'Content-Type': 'application/json', 'X-Admin-Token': adminToken },
+                              body: JSON.stringify({ id: item.id, status: 'rejected' }),
+                            });
+                            const data = await resp.json();
+                            if (resp.ok && data.ok) {
+                              item.status = 'rejected';
+                              showToast('Berita dipindahkan ke daftar Ditolak.');
+                              renderQueueList();
+                              const next = getFilteredQueueItems()[0];
+                              await selectQueueItem(next ? next.id : null);
+                            }
+                          } catch (err) {
+                            showToast(err.message, true);
+                          }
+                        });
+                      });
+
+                      $('approveAllBtn').addEventListener('click', () => {
+                        ensureAdminVerified(async () => {
+                          const pending = queueState.items.filter((it) => it.status === 'pending_review');
+                          if (!pending.length) return;
+                          const btn = $('approveAllBtn');
+                          btn.disabled = true;
+                          let okCount = 0;
+                          try {
+                            for (let i = 0; i < pending.length; i++) {
+                              btn.textContent = `⏳ Menjadwalkan (${i + 1}/${pending.length})...`;
+                              await approveItem(pending[i], false);
+                              okCount++;
+                            }
+                            showToast(`Berhasil menyetujui & menjadwalkan ${okCount} berita!`);
+                            renderQueueList();
+                            await selectQueueItem(null);
+                          } catch (err) {
+                            showToast(`Berhenti pada berita ke-${okCount + 1}: ${err.message}`, true);
+                            renderQueueList();
+                          } finally {
+                            btn.disabled = false;
+                          }
+                        });
+                      });
+
+                      // Modal Pengaturan Jadwal 07:00, FB Graph API & Bank Foto
+                      $('openAdminSettingsBtn').addEventListener('click', () => {
+                        ensureAdminVerified(async () => {
+                          try {
+                            const resp = await fetch('/api/auth/status', { headers: { 'X-Admin-Token': adminToken } });
+                            const st = await resp.json();
+                            $('cfgFetchTime').value = st.autoFetchTime || '07:00';
+                            $('cfgDailyTarget').value = st.dailyTarget || 20;
+                            $('cfgFbPageId').value = st.fbPageId || '';
+                            $('cfgFbToken').value = st.fbConnected ? '***' : '';
+                            $('cfgNewPin').value = '';
+                          } catch { }
+                          $('adminSettingsModal').hidden = false;
+                        });
+                      });
+
+                      $('closeAdminSettingsBtn').addEventListener('click', () => ($('adminSettingsModal').hidden = true));
+
+                      $('saveAdminSettingsBtn').addEventListener('click', async () => {
+                        try {
+                          const resp = await fetch('/api/admin/settings', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'X-Admin-Token': adminToken },
+                            body: JSON.stringify({
+                              autoFetchTime: $('cfgFetchTime').value,
+                              dailyTarget: Number($('cfgDailyTarget').value) || 20,
+                              fbPageId: $('cfgFbPageId').value.trim(),
+                              fbPageAccessToken: $('cfgFbToken').value.trim(),
+                              newAdminPin: $('cfgNewPin').value.trim(),
+                            }),
+                          });
+                          const data = await resp.json();
+                          if (!resp.ok || !data.ok) throw new Error(data.error || 'Gagal menyimpan');
+                          if (data.token) {
+                            adminToken = data.token;
+                            sessionStorage.setItem('npb_admin_token', adminToken);
+                          }
+                          queueState.fbConnected = Boolean(data.fbConnected);
+                          queueState.autoFetchTime = data.autoFetchTime;
+                          queueState.dailyTarget = data.dailyTarget;
+                          updateAutoHeaderUI();
+                          $('adminSettingsModal').hidden = true;
+                          showToast('Pengaturan jadwal, PIN, dan koneksi Facebook berhasil disimpan.');
+                          showToast('Pengaturan berhasil disimpan.');
+                        } catch (err) {
+                          showToast(err.message, true);
+                        }
+                      });
+
+                      $('uploadStockInput').addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = async (ev) => {
+                          try {
+                            $('stockUploadStatus').textContent = 'Mengunggah foto ke Bank Foto Lokal Bogor...';
+                            $('stockUploadStatus').textContent = 'Mengunggah foto...';
+                            const resp = await fetch('/api/stock/upload', {
+                              method: 'POST',
+                              headers: { 'Content-Type': 'application/json', 'X-Admin-Token': adminToken },
+                              body: JSON.stringify({
+                                filename: file.name,
+                                category: $('stockCatSelect').value,
+                                dataUrl: ev.target.result,
+                              }),
+                            });
+                            const data = await resp.json();
+                            if (!resp.ok || !data.ok) throw new Error(data.error || 'Gagal unggah');
+                            queueState.stockPhotos = data.stockPhotos;
+                            $('stockUploadStatus').innerHTML = `✓ Tersimpan sebagai <b>${data.photo.filename}</b> (${data.stockPhotos.length} stok foto siap pakai).`;
+                            $('stockUploadStatus').innerHTML = `✓ Tersimpan sebagai <b>${data.photo.filename}</b>.`;
+                            const sel = queueState.items.find((it) => it.id === queueState.selectedId);
+                            if (sel) renderStockStrip(sel.photoUrl);
+                            if (sel) renderStockStrip(sel);
+                          } catch (err) {
+                            $('stockUploadStatus').textContent = err.message;
+                          }
+                        };
+                        reader.readAsDataURL(file);
+                      });
+
+                      // ======================== TAB 1: STUDIO MANUAL ========================
+                      async function runAICaption({ force = false, bypassCache = false } = {}) {
+                        if (captionEditedManually && !force) return;
+                        captionEditedManually = false;
+
+                        const clean = window.BeritaKilatSEO.cleanHeadline(manualState.headline);
+                        if (activeController) {
+                          activeController.abort();
+                          activeController = null;
+                        }
+
+                        if (!clean) {
+                          captionOutput.value = '';
+                          copyCaptionBtn.disabled = true;
+                          regenBtn.hidden = true;
+                          topicBadge.classList.remove('loading');
+                          topicBadge.textContent = '✦ Menunggu headline...';
+                          return;
+                        }
+
+                        if (clean.length < 8) {
+                          topicBadge.classList.remove('loading');
+                          topicBadge.textContent = '✦ Ketik lebih lengkap...';
+                          return;
+                        }
+
+                        const controller = new AbortController();
+                        activeController = controller;
+                        topicBadge.classList.add('loading');
+                        topicBadge.textContent = '✦ AI menyusun caption...';
+
+                        try {
+                          const res = await window.BeritaKilatSEO.generateWithAI(manualState.headline, {
+                            signal: controller.signal,
+                            bypassCache,
+                          });
+                          if (controller.signal.aborted) return;
+
+                          captionOutput.value = res.caption || '';
+                          copyCaptionBtn.disabled = !res.caption;
+                          regenBtn.hidden = !res.caption;
+                          topicBadge.classList.remove('loading');
+                          topicBadge.textContent = res.isAI ? `✦ AI • ${res.topic}` : `Offline • ${res.topic}`;
+                        } catch (err) {
+                          if (err && err.name === 'AbortError') return;
+                          topicBadge.classList.remove('loading');
+                          topicBadge.textContent = 'Gagal memuat AI';
+                        }
+                      }
+
+                      function scheduleAICaption() {
+                        clearTimeout(debounceTimer);
+                        const clean = window.BeritaKilatSEO.cleanHeadline(manualState.headline);
+                        if (!clean) {
+                          runAICaption({ force: true });
+                          return;
+                        }
+                        if (!captionEditedManually) {
+                          topicBadge.classList.add('loading');
+                          topicBadge.textContent = '✦ Menunggu selesai mengetik...';
+                        }
+                        debounceTimer = setTimeout(() => runAICaption(), 650);
+                      }
+
+                      function loadManualPhotoFile(file) {
+                        if (!file || !file.type.startsWith('image/')) return;
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                          const img = new Image();
+                          img.onload = () => {
+                            if (activeMode === 'auto' && queueState.selectedId) {
+                              selectPhotoForActiveQueueItem(e.target.result);
+                              return;
+                            }
+                            manualState.photo = img;
+                            manualState.zoom = 1;
+                            manualState.panX = 0;
+                            manualState.panY = 0;
+                            dzTitle.textContent = file.name || 'Foto berhasil dimuat';
+                            renderCanvas();
+                          };
+                          img.src = e.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                      }
+
+                      photoInput.addEventListener('change', (e) => loadManualPhotoFile(e.target.files[0]));
+
+                      ['dragenter', 'dragover'].forEach((ev) =>
+                        dropzone.addEventListener(ev, (e) => {
+                          e.preventDefault();
+                          dropzone.classList.add('dragover');
+                        })
+                      );
+                      ['dragleave', 'drop'].forEach((ev) =>
+                        dropzone.addEventListener(ev, (e) => {
+                          e.preventDefault();
+                          dropzone.classList.remove('dragover');
+                        })
+                      );
+                      dropzone.addEventListener('drop', (e) => {
+                        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                          loadManualPhotoFile(e.dataTransfer.files[0]);
+                        }
+                      });
+
+                      window.addEventListener('paste', (e) => {
+                        const items = (e.clipboardData && e.clipboardData.items) || [];
+                        const imgItem = Array.from(items).find((it) => it.type.startsWith('image/'));
+                        if (imgItem) loadManualPhotoFile(imgItem.getAsFile());
+                      });
+
+                      headlineInput.addEventListener('input', () => {
+                        manualState.headline = headlineInput.value;
+                        renderCanvas();
+                        scheduleAICaption();
+                      });
+
+                      captionOutput.addEventListener('input', () => {
+                        captionEditedManually = Boolean(captionOutput.value.trim());
+                        regenBtn.hidden = !captionOutput.value.trim() && !manualState.headline.trim();
+                        copyCaptionBtn.disabled = !captionOutput.value.trim();
+                        if (captionEditedManually) {
+                          topicBadge.classList.remove('loading');
+                          topicBadge.textContent = 'Diedit manual';
+                        }
+                      });
+
+                      regenBtn.addEventListener('click', () => {
+                        captionEditedManually = false;
+                        runAICaption({ force: true, bypassCache: true });
+                      });
+
+                      // Drag & scroll di kanvas (bekerja di Studio Manual maupun Otomasi!)
+                      // Drag & scroll di kanvas
+                      let dragging = false;
+                      let lastX = 0;
+                      let lastY = 0;
+
+                      canvas.addEventListener('pointerdown', (e) => {
+                        const target = activeMode === 'auto' ? queueState : manualState;
+                        const hasImg = activeMode === 'auto' ? queueState.activePhotoImg : manualState.photo;
+                        if (!hasImg) {
+                          if (activeMode === 'manual') photoInput.click();
+                          return;
+                        }
+                        dragging = true;
+                        lastX = e.clientX;
+                        lastY = e.clientY;
+                        canvas.classList.add('dragging');
+                        canvas.setPointerCapture(e.pointerId);
+                      });
+
+                      canvas.addEventListener('pointermove', (e) => {
+                        const hasImg = activeMode === 'auto' ? queueState.activePhotoImg : manualState.photo;
+                        if (!dragging || !hasImg) return;
+                        const target = activeMode === 'auto' ? queueState : manualState;
+                        const rect = canvas.getBoundingClientRect();
+                        const dx = (e.clientX - lastX) / rect.width;
+                        const dy = (e.clientY - lastY) / rect.height;
+                        lastX = e.clientX;
+                        lastY = e.clientY;
+                        target.panX = Math.max(-1, Math.min(1, target.panX + dx * 2.4));
+                        target.panY = Math.max(-1, Math.min(1, target.panY + dy * 2.4));
+                        renderCanvas();
+                      });
+
+                      const stopDrag = () => {
+                        dragging = false;
+                        canvas.classList.remove('dragging');
+                      };
+                      canvas.addEventListener('pointerup', stopDrag);
+                      canvas.addEventListener('pointercancel', stopDrag);
+
+                      canvas.addEventListener('wheel', (e) => {
+                        const hasImg = activeMode === 'auto' ? queueState.activePhotoImg : manualState.photo;
+                        if (!hasImg) return;
+                        e.preventDefault();
+                        const target = activeMode === 'auto' ? queueState : manualState;
+                        const delta = e.deltaY < 0 ? 0.08 : -0.08;
+                        target.zoom = Math.max(1, Math.min(2.8, +(target.zoom + delta).toFixed(2)));
+                        renderCanvas();
+                      }, { passive: false });
+
+                      resetBtn.addEventListener('click', () => {
+                        manualState.zoom = 1;
+                        manualState.panX = 0;
+                        manualState.panY = 0;
+                        renderCanvas();
+                      });
+
+                      // Modal AI Settings
+                      const aiModal = $('aiModal');
+                      const providerSelect = $('aiProviderSelect');
+
+                      function syncModalFieldVisibility() {
+                        const v = providerSelect.value;
+                        $('geminiFields').hidden = !(v === 'auto' || v === 'gemini');
+                        $('openaiFields').hidden = v !== 'groq';
+                        $('ollamaFields').hidden = v !== 'ollama';
+                      }
+                      providerSelect.addEventListener('change', syncModalFieldVisibility);
+
+                      async function openAiModal() {
+                        const local = window.BeritaKilatSEO.getLocalSettings();
+                        providerSelect.value = local.provider || 'auto';
+                        $('geminiModelInput').value = local.geminiModel || 'gemini-2.5-flash';
+                        $('geminiKeyInput').value = local.geminiKey || '';
+                        $('openaiBaseInput').value = local.openaiBaseUrl || 'https://api.groq.com/openai/v1';
+                        $('openaiModelInput').value = local.openaiModel || 'llama-3.3-70b-versatile';
+                        $('openaiKeyInput').value = local.openaiKey || '';
+                        $('ollamaBaseInput').value = local.ollamaBaseUrl || 'http://127.0.0.1:11434';
+                        $('ollamaModelInput').value = local.ollamaModel || 'llama3.2';
+
+                        if (isHttp) {
+                          try {
+                            const resp = await fetch('/api/ai-config');
+                            if (resp.ok) {
+                              const srv = await resp.json();
+                              providerSelect.value = srv.provider || 'auto';
+                              $('geminiModelInput').value = srv.geminiModel || 'gemini-2.5-flash';
+                              $('geminiKeyInput').value = srv.hasGeminiKey ? '***' : '';
+                              $('openaiBaseInput').value = srv.openaiBaseUrl || 'https://api.groq.com/openai/v1';
+                              $('openaiModelInput').value = srv.openaiModel || 'llama-3.3-70b-versatile';
+                              $('openaiKeyInput').value = srv.hasOpenaiKey ? '***' : '';
+                              $('ollamaBaseInput').value = srv.ollamaBaseUrl || 'http://127.0.0.1:11434';
+                              $('ollamaModelInput').value = srv.ollamaModel || 'llama3.2';
+                            }
+                          } catch { }
+                        }
+
+                        syncModalFieldVisibility();
+                        aiModal.hidden = false;
+                      }
+
+                      $('openAiModalBtn').addEventListener('click', openAiModal);
+                      $('closeAiModalBtn').addEventListener('click', () => (aiModal.hidden = true));
+
+                      $('saveAiModalBtn').addEventListener('click', async () => {
+                        const payload = {
+                          provider: providerSelect.value,
+                          geminiModel: $('geminiModelInput').value.trim(),
+                          geminiKey: $('geminiKeyInput').value.trim(),
+                          openaiBaseUrl: $('openaiBaseInput').value.trim(),
+                          openaiModel: $('openaiModelInput').value.trim(),
+                          openaiKey: $('openaiKeyInput').value.trim(),
+                          ollamaBaseUrl: $('ollamaBaseInput').value.trim(),
+                          ollamaModel: $('ollamaModelInput').value.trim(),
+                        };
+
+                        const localUpdate = { ...payload };
+                        if (localUpdate.geminiKey === '***') delete localUpdate.geminiKey;
+                        if (localUpdate.openaiKey === '***') delete localUpdate.openaiKey;
+                        window.BeritaKilatSEO.saveLocalSettings(localUpdate);
+
+                        if (isHttp) {
+                          try {
+                            await fetch('/api/ai-config', {
+                              method: 'POST',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify(payload),
+                            });
+                          } catch { }
+                        }
+
+                        aiModal.hidden = true;
+                        if (manualState.headline.trim()) {
+                          captionEditedManually = false;
+                          runAICaption({ force: true, bypassCache: true });
+                        }
+                      });
+
+                      // Salin Caption & Unduh PNG (Studio Manual)
+                      copyCaptionBtn.addEventListener('click', async () => {
+                        if (!captionOutput.value) return;
+                        try {
+                          await navigator.clipboard.writeText(captionOutput.value);
+                          const old = copyCaptionBtn.textContent;
+                          copyCaptionBtn.textContent = '✓ Caption Tersalin';
+                          setTimeout(() => (copyCaptionBtn.textContent = old), 2000);
+                        } catch {
+                          captionOutput.select();
+                          document.execCommand('copy');
+                        }
+                      });
+
+                      $('downloadBtn').addEventListener('click', () => {
+                        renderCanvas();
+                        const st = getActiveCanvasState();
+                        const slug = (st.headline || 'narasi-pemuda-bogor')
+                          .replace(/\*/g, '')
+                          .toLowerCase()
+                          .replace(/[^a-z0-9]+/g, '-')
+                          .replace(/^-|-$/g, '')
+                          .slice(0, 42) || 'narasi-pemuda-bogor';
+
+                        canvas.toBlob((blob) => {
+                          const a = document.createElement('a');
+                          a.href = URL.createObjectURL(blob);
+                          a.download = `npb-${slug}.png`;
+                          a.click();
+                          setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+                        }, 'image/png');
+                      });
+
+                      $('copyImgBtn').addEventListener('click', () => {
+                        const btn = $('copyImgBtn');
+                        canvas.toBlob(async (blob) => {
+                          try {
+                            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                            const old = btn.textContent;
+                            btn.textContent = '✓ Tersalin';
+                            setTimeout(() => (btn.textContent = old), 2000);
+                          } catch {
+                            btn.textContent = 'Gunakan Unduh';
+                            setTimeout(() => (btn.textContent = 'Salin Foto'), 2000);
+                          }
+                        }, 'image/png');
+                      });
+
+                      checkAuthStatus();
+                      renderQueueList();
+                      if (isHttp) refreshQueue();
+                      renderCanvas();
+                      if (manualState.headline.trim()) runAICaption({ force: true });
+                      if (document.fonts) document.fonts.ready.then(renderCanvas);
+                    })();
+                  </script>
+                  <script src="assets/logo.js"></script>
+                  <script src="templates/berita-kilat.js"></script>
+                  <script src="templates/ai-persona.js"></script>
+                  <script src="templates/seo-caption.js"></script>
+                  <script src="assets/studio.js"></script>
+</body>
+
+</html>

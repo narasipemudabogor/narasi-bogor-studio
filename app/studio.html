@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narasi Bogor – Gen-Z Newsroom Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app/studio-ui.css">
+<link rel="stylesheet" href="studio-ui.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand-head">
+      <img id="brandThumb" alt="Logo Narasi Bogor">
+      <div class="brand-meta">
+        <h1>Narasi Bogor</h1>
+        <p>Gen-Z Newsroom Studio (15–40 Thn)</p>
+      </div>
+      <div class="head-btns">
+        <a class="btn-icon" href="/modul-panduan.html" target="_blank" title="Buka Buku Modul Panduan Penggunaan">📖 Modul</a>
+        <button type="button" class="btn-icon" id="adminLockBtn" title="Verifikasi Izin Admin">🔒 PIN</button>
+        <button type="button" class="btn-icon" id="openAiModalBtn" title="Pengaturan Model AI">✦ AI</button>
+      </div>
+    </div>
+
+    <div class="mode-tabs">
+      <button type="button" class="tab-btn active" id="tabManualBtn">Studio Manual</button>
+      <button type="button" class="tab-btn" id="tabAutoBtn">
+        <span>Otomasi 07:00</span>
+        <span class="tab-count" id="pendingBadge">0</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: STUDIO MANUAL -->
+    <section class="pane" id="manualPane">
+      <div>
+        <div class="field-label">
+          <span>1. Foto Berita</span>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button type="button" class="link-btn" id="manualAutoPhotoBtn">🔍 Cari Foto Sesuai Headline</button>
+            <button type="button" class="link-btn" id="resetPhoto" hidden>Reset posisi</button>
+          </div>
+        </div>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="photoInput" accept="image/*">
+          <div class="dz-row">
+            <div class="dz-icon">+</div>
+            <div class="dz-text">
+              <div class="dz-title" id="dzTitle">Pilih, tarik foto, atau klik Cari Foto di atas</div>
+              <div class="dz-sub">Bisa langsung <b>Ctrl + V</b> foto dari WhatsApp</div>
+            </div>
+          </div>
+        </div>
+        <div class="stock-strip" id="manualPhotoStrip" style="margin-top:7px" hidden></div>
+      </div>
+
+      <div>
+        <div class="field-label">
+          <span>2. Headline Hook Gen-Z (Tidak Capslock Semua)</span>
+          <button type="button" class="link-btn" id="manualGenZBtn">✦ Buat Hook Gen-Z</button>
+        </div>
+        <textarea id="headlineInput" class="headline-box" placeholder="Contoh: *Rp22.000 Sehari* Kata BPS Kamu Gak Miskin Lagi! Emak-emak Ini Ngamuk, Kamu Setuju Siapa?"></textarea>
+        <div class="hint">Apit frasa kunci dengan <b>*tanda bintang*</b> untuk sorotan biru muda di frame postingan.</div>
+      </div>
+
+      <div>
+        <div class="field-label">
+          <span>Caption SEO (Rincian &amp; Kronologi Berita)</span>
+          <span class="badge-topic" id="topicBadge">✦ Menunggu headline...</span>
+        </div>
+        <textarea id="captionOutput" class="caption-box" spellcheck="false" placeholder="Begitu headline diisi, AI otomatis menyusun duduk perkara/kronologi berita dengan bahasa ringan &amp; pancingan komentar..."></textarea>
+        <div class="caption-footer">
+          <button type="button" class="link-btn" id="regenCaptionBtn" hidden>↻ Tulis ulang dengan AI</button>
+          <button type="button" class="btn-copy-caption" id="copyCaptionBtn" disabled>Salin Caption</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="downloadBtn">Unduh Gambar (PNG)</button>
+        <button type="button" class="btn-secondary" id="copyImgBtn" title="Salin gambar ke clipboard">Salin Foto</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: OTOMASI JAM 07:00 PAGI, ANTREAN VERIFIKASI & JADWAL FACEBOOK -->
+    <section class="pane" id="autoPane" hidden>
+      <div class="auto-status-box">
+        <div class="auto-status-top">
+          <span id="scheduleInfoLabel">⏰ Update Pagi: <b>07:00 WIB</b> (20 berita/hari)</span>
+          <span class="dot-status" id="fbStatusBadge"><i></i><span>Mode Simulasi Lokal</span></span>
+        </div>
+        <div class="scope-row">
+          <select id="newsScopeSelect" title="Cakupan Berita">
+            <option value="all">🔥 Berita Ringan &amp; Relatable Gen-Z Nasional (15–40 Thn)</option>
+            <option value="bogor">📍 Relatable Gen-Z Lokal Bogor &amp; Jabar</option>
+          </select>
+        </div>
+        <div class="auto-bar-btns">
+          <button type="button" class="btn-primary" id="fetchNowBtn" style="padding:9px 12px;font-size:12px">
+            🔄 Tarik Berita Relatable &amp; Cari Foto Otomatis
+          </button>
+          <button type="button" class="btn-secondary" id="openAdminSettingsBtn" style="padding:9px 11px">
+            ⚙ Jadwal &amp; FB
+          </button>
+        </div>
+      </div>
+
+      <div id="aiKeyBanner" class="toast" style="background:#eff6ff;border-color:#93c5fd;color:#1e3a8a;cursor:pointer" hidden>
+        ⚡ <b> Rekomendasi Penting:</b> Klik di sini untuk mengisi <b>Gemini API Key Gratis</b> di menu <b>✦ AI</b> agar AI membaca logika penuh tiap artikel berita tanpa terkena limit server gratis!
+      </div>
+
+      <div id="autoToast" class="toast" hidden></div>
+
+      <div class="filter-pills">
+        <button type="button" class="pill-btn active" data-filter="pending_review" id="fltPending">Menunggu (0)</button>
+        <button type="button" class="pill-btn" data-filter="approved" id="fltApproved">Terjadwal (0)</button>
+        <button type="button" class="pill-btn" data-filter="rejected" id="fltRejected">Ditolak (0)</button>
+      </div>
+
+      <div id="batchApproveWrap" hidden>
+        <button type="button" class="btn-ok" id="approveAllBtn" style="width:100%;padding:9px 12px;font-size:12px">
+          ✓ Verifikasi &amp; Jadwalkan Semua Draft Menunggu
+        </button>
+      </div>
+
+      <div class="queue-list" id="queueList"></div>
+
+      <div class="inspector" id="itemInspector" hidden>
+        <div class="source-ref">
+          <span id="inspSourceName">Sumber Fakta: -</span>
+          <a id="inspSourceLink" href="#" target="_blank" rel="noopener">Cek Artikel Asli ↗</a>
+        </div>
+        <div class="raw-origin" id="inspRawOrigin"></div>
+
+        <div>
+          <div class="field-label" style="margin-bottom:5px">
+            <span>Foto Media Massa / Google Sesuai Berita</span>
+            <div style="display:flex;gap:10px">
+              <button type="button" class="link-btn" id="inspRefindPhotoBtn">🔍 Cari Ulang Foto</button>
+              <label class="link-btn" style="cursor:pointer">
+                + Upload
+                <input type="file" id="inspPhotoUpload" accept="image/*" hidden>
+              </label>
+            </div>
+          </div>
+          <div class="stock-strip" id="stockStrip"></div>
+        </div>
+
+        <div>
+          <div class="field-label" style="margin-bottom:5px">
+            <span>Headline Hook Gen-Z (Tanpa Capslock Semua)</span>
+            <button type="button" class="link-btn" id="inspRewriteHeadBtn">✦ Buat Hook Lain</button>
+          </div>
+          <textarea id="inspHeadline" class="headline-box" style="min-height:68px;font-size:12.5px"></textarea>
+        </div>
+
+        <div>
+          <div class="field-label" style="margin-bottom:5px">
+            <span>Caption SEO (Rincian &amp; Kronologi)</span>
+            <button type="button" class="link-btn" id="inspAiRewriteBtn">✦ Sempurnakan via AI</button>
+          </div>
+          <textarea id="inspCaption" class="caption-box" style="min-height:125px;font-size:11.5px"></textarea>
+        </div>
+
+        <div>
+          <div class="field-label" style="margin-bottom:5px">
+            <span>Jam Tayang Terjadwal (WIB)</span>
+          </div>
+          <input type="datetime-local" id="inspScheduleTime">
+        </div>
+
+        <div class="verify-btns">
+          <button type="button" class="btn-ok" id="approveItemBtn">✓ Setujui &amp; Jadwalkan</button>
+          <button type="button" class="btn-secondary" id="publishNowBtn" title="Upload langsung saat ini">⚡ Tayang</button>
+          <button type="button" class="btn-danger" id="rejectItemBtn" title="Tolak berita ini">✕ Tolak</button>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <main class="stage">
+    <div class="canvas-wrap">
+      <canvas id="previewCanvas" width="1080" height="1350"></canvas>
+    </div>
+    <div class="stage-tip">Frame Biru Narasi Bogor • Geser foto di pratinjau &amp; scroll untuk zoom</div>
+  </main>
+</div>
+
+<!-- Modal 1: Verifikasi PIN Admin -->
+<div class="modal-backdrop" id="pinModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:380px">
+    <h2>🔒 Verifikasi Izin Admin</h2>
+    <p class="sub">Masukkan PIN Admin Anda untuk mengizinkan penarikan berita, persetujuan jadwal, atau upload otomatis ke Facebook.</p>
+    <div class="modal-group">
+      <label for="pinInput">PIN Verifikasi Admin</label>
+      <input type="password" id="pinInput" placeholder="Masukkan PIN (default awal: 1234)" autocomplete="current-password">
+      <div class="hint" id="pinHint">PIN awal localhost adalah <b>1234</b> (segera ganti di menu ⚙ Jadwal &amp; FB).</div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="closePinModalBtn">Batal</button>
+      <button type="button" class="btn-primary" id="submitPinBtn">Verifikasi Izin</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Pengaturan Jadwal 07:00, Facebook Graph API, PIN & Bank Foto -->
+<div class="modal-backdrop" id="adminSettingsModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2>⚙ Pengaturan Otomasi, Facebook &amp; PIN</h2>
+    <p class="sub">Seluruh kunci rahasia disimpan aman di file <code>.env</code> server.</p>
+
+    <div class="row-2">
+      <div class="modal-group">
+        <label for="cfgFetchTime">Jam Update Berita Pagi (WIB)</label>
+        <input type="time" id="cfgFetchTime" value="07:00">
+      </div>
+      <div class="modal-group">
+        <label for="cfgDailyTarget">Target Berita Harian (1–25)</label>
+        <input type="number" id="cfgDailyTarget" min="1" max="25" value="20">
+      </div>
+    </div>
+
+    <div class="modal-group">
+      <label for="cfgFbPageId">Facebook Page ID</label>
+      <input type="text" id="cfgFbPageId" placeholder="Contoh: 104829384756102 (kosongkan untuk Simulasi)">
+    </div>
+
+    <div class="modal-group">
+      <label for="cfgFbToken">Facebook Page Access Token (Meta Graph API)</label>
+      <input type="password" id="cfgFbToken" placeholder="EAAG... (izin pages_manage_posts)">
+      <div class="hint">Jika dikosongkan, sistem berjalan dalam <b>Mode Simulasi Aman</b> dan menyimpan PNG terjadwal di folder <code>data/scheduled-posts/</code>.</div>
+    </div>
+
+    <div class="modal-group">
+      <label for="cfgNewPin">Ganti PIN Verifikasi Admin (Opsional)</label>
+      <input type="password" id="cfgNewPin" placeholder="Minimal 4 karakter (kosongkan jika tidak diganti)">
+    </div>
+
+    <div class="modal-group" style="border-top:1px solid var(--line);padding-top:12px">
+      <label>Tambah Foto Cadangan ke Bank Foto Lokal</label>
+      <div class="row-2">
+        <select id="stockCatSelect">
+          <option value="kota">Kategori: Umum &amp; Nasional</option>
+          <option value="pemuda">Kategori: Pelajar, Kampus &amp; Tekno</option>
+          <option value="ekonomi">Kategori: Karier &amp; Biaya Hidup</option>
+          <option value="cuaca">Kategori: Cuaca &amp; Lingkungan</option>
+          <option value="lalin">Kategori: Transportasi</option>
+        </select>
+        <label class="btn-secondary" style="text-align:center;cursor:pointer">
+          + Unggah Stok Foto
+          <input type="file" id="uploadStockInput" accept="image/*" hidden>
+        </label>
+      </div>
+      <div class="hint" id="stockUploadStatus">Digunakan sebagai foto cadangan bila perangkat sedang offline.</div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="closeAdminSettingsBtn">Tutup</button>
+      <button type="button" class="btn-primary" id="saveAdminSettingsBtn">Simpan Pengaturan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3: Pengaturan Model AI -->
+<div class="modal-backdrop" id="aiModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2>✦ Pengaturan Model AI (Hook Gen-Z &amp; Caption)</h2>
+    <p class="sub">Pilih model AI yang menyusun hook diskusi Gen-Z serta menulis caption kronologi berita.</p>
+
+    <div class="modal-group">
+      <label for="aiProviderSelect">Provider Model AI</label>
+      <select id="aiProviderSelect">
+        <option value="auto">Otomatis (Gemini jika ada API Key, atau AI Cloud Gratis)</option>
+        <option value="gemini">Google Gemini (gemini-2.5-flash — Direkomendasikan)</option>
+        <option value="free">AI Cloud Instan (Gratis tanpa API Key)</option>
+        <option value="groq">Groq / OpenAI Compatible (Llama 3.3 / GPT)</option>
+        <option value="ollama">Ollama Lokal (Offline di PC Anda)</option>
+      </select>
+    </div>
+
+    <div id="geminiFields">
+      <div class="modal-group">
+        <label for="geminiKeyInput">Gemini API Key</label>
+        <input type="password" id="geminiKeyInput" placeholder="AIzaSy... (kosongkan jika pakai AI Cloud Gratis)">
+        <div class="hint">Dapatkan API key gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</div>
+      </div>
+      <div class="modal-group">
+        <label for="geminiModelInput">Nama Model Gemini</label>
+        <input type="text" id="geminiModelInput" value="gemini-2.5-flash">
+      </div>
+    </div>
+
+    <div id="openaiFields" hidden>
+      <div class="modal-group">
+        <label for="openaiBaseInput">Base URL API</label>
+        <input type="text" id="openaiBaseInput" value="https://api.groq.com/openai/v1">
+      </div>
+      <div class="modal-group">
+        <label for="openaiKeyInput">API Key (Groq / OpenAI)</label>
+        <input type="password" id="openaiKeyInput" placeholder="gsk_... atau sk-...">
+      </div>
+      <div class="modal-group">
+        <label for="openaiModelInput">Nama Model</label>
+        <input type="text" id="openaiModelInput" value="llama-3.3-70b-versatile">
+      </div>
+    </div>
+
+    <div id="ollamaFields" hidden>
+      <div class="modal-group">
+        <label for="ollamaBaseInput">URL Ollama Lokal</label>
+        <input type="text" id="ollamaBaseInput" value="http://127.0.0.1:11434">
+      </div>
+      <div class="modal-group">
+        <label for="ollamaModelInput">Model Ollama</label>
+        <input type="text" id="ollamaModelInput" value="llama3.2">
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="closeAiModalBtn">Batal</button>
+      <button type="button" class="btn-primary" id="saveAiModalBtn">Simpan &amp; Terapkan</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/logo.js"></script>
+<script src="/assets/logo.js"></script>
+<script src="../templates/frame-v2.js"></script>
+<script src="/templates/frame-v2.js"></script>
+<script src="../templates/ai-persona.js"></script>
+<script src="/templates/ai-persona.js"></script>
+<script src="../templates/seo-caption.js"></script>
+<script src="/templates/seo-caption.js"></script>
+<script src="studio-client.js"></script>
+<script src="/app/studio-client.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# ============================================================================
+# KONFIGURASI DEPLOY GRATIS NETLIFY - NARASI BOGOR NEWSROOM & AUTO-SCHEDULE
+# ============================================================================
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["templates/**", "services/**", "assets/bogor-stock/**"]
+
+# Cron Otomatis Setiap Jam 07:00 Pagi WIB (00:00 UTC = 07:00 WIB)
+[functions."morning-cron"]
+  schedule = "0 0 * * *"
+
+# Routing API ke Serverless Function Netlify
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true
+
+# Routing Halaman Utama ke Studio Bersih
+[[redirects]]
+  from = "/"
+  to = "/app/studio.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/index.html"
+  to = "/app/studio.html"
+  status = 200
+  force = true
+
+# Blokir akses publik ke file konfigurasi internal
+[[redirects]]
+  from = "/.env*"
+  to = "/404.html"
+  status = 404
+  force = true

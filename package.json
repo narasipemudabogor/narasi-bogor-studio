@@ -1,0 +1,10 @@
+{
+  "name": "narasi-pemuda-bogor-berita-kilat",
+  "version": "1.0.0",
+  "description": "Localhost framework generator Berita Kilat Facebook - Narasi Pemuda Bogor",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "open": "node server.js --open"
+  }
+}
